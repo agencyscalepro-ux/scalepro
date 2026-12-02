@@ -13,6 +13,10 @@ npm run dev
 
 Otvori http://localhost:3000. Produkcijska provera radi se komandama `npm run build` i `npm start`.
 
+## Ažuriranje postojećeg GitHub repozitorijuma
+
+Raspakuj ZIP. Na GitHubu izaberi **Add file → Upload files** i prenesi sadržaj raspakovanog foldera u koren repozitorijuma. Na istom nivou treba da vidiš `app/`, `public/` i `package.json`. Klikni **Commit changes** na produkcijskoj grani povezanoj sa Vercelom. Za ovu strukturu na Vercelu izaberi `.` kao **Root Directory**.
+
 ## GitHub Desktop i Vercel
 
 1. Raspakuj ZIP u novi direktorijum. U GitHub Desktop-u izaberi **File → Add Local Repository** i odaberi direktorijum u kojem su direktno `package.json` i `app/`. Ako aplikacija ponudi kreiranje repozitorijuma, potvrdi i proveri da su oba u korenu repozitorijuma.

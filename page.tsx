@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { Counters, Effects, Navigation, ReportGallery } from './interactive'
 import { reports } from './results'
+import { Graph } from './graph'
 
 const instagram = 'https://www.instagram.com/david.kkosta/'
 const expertise = [
@@ -24,24 +25,23 @@ export default function Home() {
     <a className="skip" href="#sadrzaj">Pređi na sadržaj</a>
     <Navigation />
     <main id="sadrzaj">
-      <section className="hero wrap" id="pocetna" data-tone="dark">
-        <div className="hero-copy">
-          <p className="eyebrow hero-in"><i/> E-commerce / Meta oglašavanje</p>
-          <h1><span className="hero-in">Skaliram onlajn</span><span className="hero-in gradient-text">prodavnice.</span></h1>
-          <p className="hero-in hero-text">Ja sam David Kostadinović. Već više od pet godina vodim Meta kampanje i razvijam onlajn prodavnice. Od prvog testa do skaliranja budžeta.</p>
+      <section className="hero" id="pocetna" data-tone="dark">
+        <div className="hero-halo" aria-hidden="true"/>
+        <Graph tone="hero" />
+        <div className="hero-copy wrap">
+          <p className="eyebrow hero-in">E-commerce · Meta oglašavanje</p>
+          <h1><span className="hero-name">David <span>Kostadinović</span></span></h1>
+          <p className="hero-in hero-text">Skaliram onlajn prodavnice.</p>
           <div className="hero-actions hero-in">
             <a className="button primary" data-magnetic href="#rezultati">Pogledaj rezultate <span aria-hidden="true" className="arrow arrow-down-right"/></a>
           </div>
         </div>
-        <figure className="portrait" data-parallax>
-          <Image src="/david.webp" alt="David Kostadinović" width={871} height={1258} sizes="(max-width: 760px) 88vw, 420px" preload />
-          <figcaption>David Kostadinović</figcaption>
-        </figure>
         <a href="#brojke" className="scroll-cue" aria-label="Idi na ukupne rezultate"><span className="arrow arrow-down" aria-hidden="true"/></a>
       </section>
       <section className="metrics wrap" id="brojke" data-tone="dark"><Counters /></section>
       <div id="rezultati">
         <section className="proof proof-meta" id="meta" data-tone="meta">
+          <Graph tone="meta" />
           <div className="wrap">
             <div className="section-intro reveal">
               <div className="platform"><Image src="/meta.svg" alt="" width={37} height={37}/> Meta Ads</div>
@@ -52,6 +52,7 @@ export default function Home() {
           </div>
         </section>
         <section className="proof proof-shopify" id="shopify" data-tone="shopify">
+          <Graph tone="shopify" />
           <div className="wrap">
             <div className="section-intro reveal">
               <div className="platform"><Image src="/shopify.svg" alt="" width={34} height={34}/> Shopify</div>

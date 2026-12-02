@@ -24,14 +24,14 @@ export function Effects() {
     const desktop = matchMedia('(min-width: 900px) and (pointer: fine)')
     const tones = Array.from(document.querySelectorAll<HTMLElement>('[data-tone]'))
     const approach = document.querySelector<HTMLElement>('.steps')
-    const portrait = document.querySelector<HTMLElement>('[data-parallax]')
+    const parallax = document.querySelector<HTMLElement>('[data-parallax]')
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('shown')
         reveal.unobserve(entry.target)
       }
     }), {threshold: .08})
-    document.querySelectorAll('.reveal').forEach(el => {
+    document.querySelectorAll('.reveal, .graph-meta, .graph-shopify').forEach(el => {
       if (el.getBoundingClientRect().top > innerHeight && !reduced.matches) el.classList.add('reveal-pending')
       reveal.observe(el)
     })
@@ -49,8 +49,8 @@ export function Effects() {
         const rect = approach.getBoundingClientRect()
         approach.style.setProperty('--step-progress', String(Math.max(0, Math.min(1, (innerHeight * .72 - rect.top) / rect.height))))
       }
-      if (!reduced.matches && desktop.matches && scrollY < innerHeight) portrait?.style.setProperty('--parallax', Math.min(34, scrollY * .09) + 'px')
-      else portrait?.style.removeProperty('--parallax')
+      if (!reduced.matches && desktop.matches && scrollY < innerHeight) parallax?.style.setProperty('--parallax', Math.min(34, scrollY * .09) + 'px')
+      else parallax?.style.removeProperty('--parallax')
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
     const pointer = (event: PointerEvent) => {
