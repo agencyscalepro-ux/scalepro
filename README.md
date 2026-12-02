@@ -15,9 +15,9 @@ Otvori http://localhost:3000. Produkcijska provera radi se komandama `npm run bu
 
 ## GitHub Desktop i Vercel
 
-1. Raspakuj ZIP i sačuvaj direktorijum `portfolio`. U GitHub Desktop-u izaberi **File → Add Local Repository** i odaberi taj direktorijum. Ako GitHub Desktop ponudi da kreira repozitorijum, potvrdi kreiranje na toj lokaciji. Proveri da je `package.json` u korenu repozitorijuma.
+1. Raspakuj ZIP u novi direktorijum. U GitHub Desktop-u izaberi **File → Add Local Repository** i odaberi direktorijum u kojem su direktno `package.json` i `app/`. Ako aplikacija ponudi kreiranje repozitorijuma, potvrdi i proveri da su oba u korenu repozitorijuma.
 2. Napravi prvi commit i klikni **Publish repository**. Možeš zadržati repozitorijum privatnim.
-3. Na Vercelu izaberi **Add New → Project**, uvezi repozitorijum, ostavi **Next.js** kao preset i koren repozitorijuma kao **Root Directory**. Izaberi Node.js 22 ili 24.
+3. Na Vercelu izaberi **Add New → Project**, uvezi repozitorijum, ostavi **Next.js** kao preset i `.` kao **Root Directory**. Ako je ceo projekat u podfolderu, odaberi podfolder u kojem su zajedno `package.json` i `app/`. Izaberi Node.js 22 ili 24.
 4. Klikni **Deploy**. Ako koristiš sopstveni domen, možeš postaviti `NEXT_PUBLIC_SITE_URL` na kanonski HTTPS URL sajta, pa ponoviti deploy.
 5. Otvori objavljeni URL i proveri prikaz izveštaja i Instagram link u podnožju.
 
