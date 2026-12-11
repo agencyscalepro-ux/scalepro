@@ -34,7 +34,14 @@ export function Navigation({ lang, labels, navigation, language, home }: {
   return <header><nav className="nav shell" aria-label={navigation}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMenuOpen(false) }}
     onKeyDown={e => { if (e.key === 'Escape' && menuOpen) { setMenuOpen(false); toggle.current?.focus() } }}>
-    <a className="brand" href="#pocetna" onClick={() => setMenuOpen(false)} aria-label={'David Kostadinović · ' + home}><span className="monogram" aria-hidden="true">DK</span><span>David Kostadinović</span></a>
+    <a className="brand" href="#pocetna" onClick={() => setMenuOpen(false)} aria-label={'David Kostadinović · Meta × Shopify · ' + home}>
+      <span className="brand-logos" aria-hidden="true">
+        <Image className="meta-logo" src="/meta.svg" alt="" width={30} height={30} loading="eager"/>
+        <span>×</span>
+        <Image src="/shopify.svg" alt="" width={24} height={24} loading="eager"/>
+      </span>
+      <span>David Kostadinović</span>
+    </a>
     <button ref={toggle} className="menu" aria-controls="section-links" aria-expanded={menuOpen}
       aria-label={lang === 'sr' ? 'Meni' : 'Menu'} onClick={() => setMenuOpen(!menuOpen)}><i/><i/></button>
     <div className="nav-links" id="section-links" data-open={menuOpen}>{sectionIds.map((id, i) => <a key={id} href={'#' + id} onClick={() => setMenuOpen(false)} aria-current={section === id || (id === 'meta' && section === 'shopify') ? 'location' : undefined}>{labels[i]}</a>)}</div>

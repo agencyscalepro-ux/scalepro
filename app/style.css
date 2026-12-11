@@ -27,7 +27,9 @@ header { position: sticky; top: 0; z-index: 8; background: #0d0e12f2; border-bot
 .nav,.brand,.nav-links,.languages,.kicker,.cta,.contacts,.signature,.metric-caption,.lightbox-bar,.lightbox-foot { display: flex; align-items: center }
 .nav { height: 68px; gap: 38px }
 .brand { gap: 12px; font: 600 .98rem var(--display); letter-spacing: -.04em; margin-right: auto }
-.monogram { display: grid; place-items: center; width: 34px; height: 34px; color: #171121; background: var(--lavender); border-radius: 5px; font: 700 18px var(--display); letter-spacing: -.13em; padding-right: 2px }
+.brand { white-space: nowrap }
+.brand-logos { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 500 14px/1 var(--display) }
+.brand-logos img { display: block; height: auto }
 .nav-links { gap: 28px; font-size: .82rem; color: #c5c4cb }
 .menu { display: none }
 .nav-links a,.languages a { padding-block: 12px }
@@ -81,7 +83,7 @@ h1 { font-size: clamp(60px, 6.75vw, 106px); line-height: .96; letter-spacing: -.
 .shopify { --accent: #a1dca3; --rgb: 133,203,152; background: radial-gradient(ellipse at 15% 41%,#193d3252,transparent 62%),linear-gradient(#0c151b,#0e1815 24%,#0d1512 80%,var(--bg)) }
 .proof-intro { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: 8%; margin-bottom: 32px }
 .proof .kicker img { object-fit: contain }
-.meta .kicker img { filter: brightness(0) saturate(100%) invert(69%) sepia(45%) saturate(2368%) hue-rotate(191deg) brightness(103%) }
+.meta-logo,.meta .kicker img { filter: brightness(0) saturate(100%) invert(69%) sepia(45%) saturate(2368%) hue-rotate(191deg) brightness(103%) }
 h2 { font-size: clamp(2.5rem,4.6vw,4.6rem); line-height: 1.04; letter-spacing: -.071em; text-wrap: balance }
 .proof h2,.approach h2,footer h2 { margin-top: 17px }
 .section-desc { max-width: 48ch; font-size: .95rem }
@@ -168,7 +170,9 @@ footer h2 { max-width: 17ch }
   .menu { display: grid; justify-items: center; align-content: center; gap: 5px; width: 38px; min-height: 44px; border: 0; background: transparent }
   .menu i { width: 17px; height: 1px; background: var(--paper) }
   .brand { gap: 8px; font-size: .87rem }
-  .monogram { width: 28px; height: 28px; font-size: 15px }
+  .brand-logos { gap: 4px; font-size: 12px }
+  .brand-logos img { width: 19px }
+  .brand-logos .meta-logo { width: 24px }
   .languages { padding-left: 0; border: 0 }
   .languages a { padding-inline: 5px }
   .hero-layout { grid-template-columns: 1fr; gap: 9px; padding-block: clamp(26px,4.5svh,40px) 19px }
@@ -219,6 +223,10 @@ footer h2 { max-width: 17ch }
   .lightbox { padding: 8px }
   .lightbox-panel { padding: 8px }
   .lightbox-bar,.lightbox-foot { font-size: .73rem }
+}
+@media (max-width: 380px) {
+  .nav { width: calc(100% - 24px); gap: 5px }
+  .brand { gap: 6px }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
