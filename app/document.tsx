@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import '@fontsource-variable/manrope'
-import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/inter-tight'
 import './style.css'
 import { copy, type Language } from './copy'
 
@@ -22,5 +22,5 @@ export function metadataFor(lang: Language): Metadata {
 }
 
 export function SiteDocument({ lang, children }: { lang: Language; children: React.ReactNode }) {
-  return <html lang={lang === 'sr' ? 'sr-Latn' : 'en'}><body>{children}</body></html>
+  return <html suppressHydrationWarning lang={lang === 'sr' ? 'sr-Latn' : 'en'}><body>{children}</body></html>
 }

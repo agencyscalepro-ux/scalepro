@@ -1,0 +1,70 @@
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.simulation { display: grid; grid-template-columns: .93fr 1.07fr; gap: 36px 7%; grid-template-areas: "title chart" "budget chart" "note note"; align-items: center }
+.sim-title { grid-area: title }
+.sim-title h2 { font-size: clamp(36px,4.15vw,73px) }
+:lang(en) .sim-title h2 { font-size: clamp(31px,3.56vw,61px) }
+.budget { grid-area: budget; max-width: 470px }
+.budget-label,.range-limits,.difference,.sim-note,.proof-link,.scenarios p { display: flex; align-items: center; justify-content: space-between }
+.budget-label label { font-weight: 650; font-size: .94rem }
+.budget-label strong { font: 550 clamp(30px,2.6vw,42px)/1 var(--display); letter-spacing: -.03em }
+.budget input {
+  appearance: none; width: 100%; height: 48px; margin: 0; display: block; touch-action: pan-y;
+  background: linear-gradient(to right,var(--lavender) var(--progress),#37333f var(--progress)) left center / 100% 5px no-repeat;
+  cursor: grab;
+}
+.budget input:active { cursor: grabbing }
+.budget input::-webkit-slider-thumb { appearance: none; width: 23px; height: 23px; border: 5px solid #ae88ff; background: white; border-radius: 50%; box-shadow: 0 0 17px #9059ff9c }
+.budget input::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #ae88ff; background: white; border-radius: 50%; box-shadow: 0 0 17px #9059ff9c }
+.range-limits { margin-top: -6px; font-size: .82rem; color: var(--muted) }
+.budget .cta { margin-top: 32px }
+.budget .cta:hover svg { transform: translateX(3px) }
+.comparison { grid-area: chart; padding: clamp(22px,2.75vw,46px); background: radial-gradient(ellipse at 97% 55%,#29194670,transparent 80%),#0f0e18; border: 1px solid #d0c6ff30; border-radius: 24px; --other: #71daf5 }
+.comparison h3 { font: 650 1.07rem var(--body); letter-spacing: -.01em }
+.scenarios { display: flex; gap: 5%; margin-top: 22px }
+.scenarios > div { flex: 1; color: var(--lavender) }
+.scenarios > div + div,.curve-1 { color: var(--other) }
+.scenarios p { font-weight: 600; font-size: clamp(.72rem,.97vw,1rem); justify-content: start; gap: 8px }
+.scenarios i,.curve i { background: currentColor; border-radius: 50%; width: 8px; height: 8px }
+.scenarios strong,.difference output { font: 550 clamp(36px,3.75vw,64px)/1 var(--display); letter-spacing: -.035em; color: white }
+.scenarios strong { display: block; margin-top: 8px }
+.curves { position: relative; height: clamp(150px,12.5vw,225px); margin: 10px 6px 16px 0; color: var(--lavender); background: linear-gradient(#c5b3ff14 1px,transparent 1px),linear-gradient(90deg,#c5b3ff14 1px,transparent 1px); background-size: 10% 25% }
+.curve,.curves svg { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 0 100% }
+.curve i { position: absolute; right: 0; transform: translate(50%,-50%); width: 10px; height: 10px; box-shadow: 0 0 13px currentColor; border: 2px solid white }
+.difference { border-top: 1px solid var(--line); padding-top: 18px }
+.difference span { font-size: .94rem }
+.difference output { color: var(--lavender); font-size: clamp(30px,2.6vw,46px); transition: transform .24s var(--ease),text-shadow .24s }
+.budget:has(input:active,button:active) + .comparison output { transform: scale(1.1); text-shadow: 0 0 14px #bd90ff99 }
+.sim-note { grid-area: note; gap: 24px; border-top: 1px solid var(--line); padding-top: 24px }
+.sim-note p { max-width: 78ch; font-size: .86rem; color: var(--muted); line-height: 1.65 }
+.proof-link { gap: 11px; padding: 10px 0; font-weight: 700; font-size: .92rem; color: var(--lavender); white-space: nowrap }
+.proof-link:hover { color: white }
+@media (min-width: 761px) and (max-width: 1040px) {
+  .simulation { gap: 30px 4% }
+  .comparison { padding: 20px }
+  .scenarios { gap: 10px }
+  .scenarios p { gap: 5px; font-size: .71rem }
+}
+@media (max-width: 760px) {
+  .simulation { grid-template-columns: 1fr; grid-template-areas: "title" "chart" "budget" "note"; gap: 23px }
+  .sim-title h2 { font-size: min(9.6vw,50px) }
+  :lang(en) .sim-title h2 { font-size: min(8.2vw,44px) }
+  .comparison { padding: 18px; border-radius: 17px }
+  .comparison h3 { font-size: .89rem }
+  .scenarios { gap: 9px; margin-top: 15px }
+  .scenarios p { font-size: clamp(.627rem,2.75vw,.83rem); gap: 5px }
+  .scenarios strong { font-size: 32px }
+  .scenarios i { width: 6px; height: 6px; flex-shrink: 0 }
+  .curves { height: clamp(88px,12svh,120px); margin: 4px 6px 11px 0 }
+  .difference { padding-top: 12px }
+  .difference output,.budget-label strong { font-size: 25px }
+  .difference span,.budget-label label { font-size: .85rem }
+  .budget { max-width: none }
+  .range-limits { font-size: .72rem }
+  .budget .cta { width: 100%; margin-top: 15px; font-size: .87rem; gap: 12px }
+  .sim-note { display: block; padding: 0; border: none }
+  .sim-note p { font-size: .77rem; line-height: 1.5 }
+  .proof-link { width: fit-content; margin-top: 4px; font-size: .84rem }
+}
+@media (max-width: 345px) {
+  .scenarios p { min-height: 3.1em }
+}

@@ -4,7 +4,7 @@ Dvojezični portfolio u Next.js App Routeru, TypeScriptu, Motionu i CSS-u. Srpsk
 
 ## Pokretanje
 
-Koristi Node.js 22 ili 24. Iz korena repozitorijuma pokreni:
+Koristi Node.js 22 ili 24. Iz korena repozitorijuma pokreni
 
 ```bash
 npm ci
@@ -13,9 +13,18 @@ npm run dev
 
 Za produkcijsku proveru pokreni `npm run build`, pa `npm start`. Na Vercelu izaberi Next.js i koren projekta `.`. Za sopstveni domen postavi `NEXT_PUBLIC_SITE_URL` na kanonski HTTPS URL. Na Vercelu se podrazumevano koristi produkcijski domen projekta.
 
-## Sadržaj
+## Podaci i scene
 
-- `app/copy.ts` sadrži tekst za oba jezika i karijerne metrike.
-- `app/results.ts` povezuje brojke pojedinačnih izveštaja sa originalima u `public/results/`.
-- `app/portfolio.tsx`, `app/interactive.tsx`, `app/graph.tsx` i `app/style.css` definišu kompoziciju i interakcije.
-- Jezičke rute imaju zaseban korenski layout zbog ispravnog atributa `lang` i lokalizovanih metapodataka.
+- `app/copy.ts` sadrži tekst i karijerne metrike na oba jezika. Rute imaju zasebne korenske layoute zbog jezika dokumenta i lokalizovanih metapodataka.
+- `app/results.ts` povezuje metrike sa originalima u `public/results/`. Uvod, simulator i izveštaji dele podatke o kampanji (`campaign`) i danu prodaje (`daily`). Prodaja u Shopifyju obuhvata sve kanale.
+- `app/intro.tsx` prikazuje uvod jednom po sesiji taba. Direktan link do sekcije i uključena opcija smanjenog kretanja vode odmah do sadržaja. Bez skripti, stilovi ostavljaju sadržaj vidljiv, a izveštaje otvaraju obični linkovi.
+- `app/ridge.ts` prati svetlu liniju na `public/wave.webp`. Ista putanja nosi impuls u `app/graph.tsx` i prelazi u dve krive u `app/simulator.tsx`.
+- Simulator računa u centima. Drugi CPL dobija se uvećanjem prvog za 30% i zaokruživanjem na cent. Svaku procenu zaokružujem na ceo lead, pa prikazujem razliku između prikazanih procena. Kada dupliranje prelazi 10.000 €, dugme vraća početnih 2.500 €.
+- `app/replay.tsx` koristi završetak animacije iznosa kao signal za jedan zvuk kase. `app/register.ts` sintetizuje klik i dva tona tek po uključivanju zvuka.
+
+## Provera u browseru
+
+1. U čistom tabu proveri oba brojača, zatim povratak i promenu jezika. U drugoj čistoj sesiji preskoči uvod.
+2. Pomeri klizač dodirom ili strelicama. Za 2.500 € očekuj 1.046 i 804 leada. Za 5.000 € očekuj 2.092 i 1.608 leadova. Otvori Meta izveštaj i proveri da je original `meta-leads-1.png`.
+3. Pokreni Shopify reprizu sa isključenim i uključenim zvukom. Proveri 126 porudžbina i 405.577 RSD na računu i u izveštaju.
+4. Sa `prefers-reduced-motion: reduce` proveri direktan prikaz konačnih vrednosti, rad klizača i otvaranje originalnog dnevnog izveštaja.

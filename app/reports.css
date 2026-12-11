@@ -1,0 +1,100 @@
+.proof { --accent: #8abaff; --wash: #288aff; background: radial-gradient(ellipse at 80% 50%, color-mix(in srgb,var(--wash) 10%,transparent),transparent 66%),#0a0d15; border-top: 1px solid var(--line) }
+.shopify { --accent: #b8ef83; --wash: #7bb643; background-color: #090f0e }
+.feature { display: grid; grid-template-columns: 43% minmax(0,1fr); gap: 7%; align-items: center }
+.section-desc,.feature-detail { font-size: clamp(.94rem,1.13vw,1.2rem); color: var(--muted); line-height: 1.6 }
+.section-desc { max-width: 44ch; margin-top: 21px }
+.feature-value { margin: .6em 0 .12em; color: var(--accent); font: 570 clamp(60px,6.4vw,104px)/1 var(--display); letter-spacing: -.04em }
+.feature-value span { font-size: .35em; letter-spacing: -.02em; margin-left: -.25em }
+.shopify .feature-value { font-size: min(4.9vw,79px) }
+.feature-detail strong { color: var(--paper); font-weight: 650 }
+.stage { position: relative; display: grid; place-items: center; min-width: 0 }
+.stage:before { content: ''; position: absolute; inset: -11% -9%; pointer-events: none; background-image: linear-gradient(#c2dcff18 1px,transparent 1px),linear-gradient(90deg,#c2dcff18 1px,transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse,black 50%,transparent 74%) }
+.report-preview { display: block; position: relative; border-radius: 12px; background: white; box-shadow: 0 0 0 9px #e1eaff12, 0 0 0 10px #e3f1ff21, 0 14px 64px #0006; width: 96%; transition: transform .3s var(--ease); cursor: zoom-in }
+.report-preview > img { width: 100%; height: auto; border-radius: inherit }
+.report-preview:hover { transform: translateY(-4px) }
+.expand { display: grid; place-items: center; position: absolute; right: -13px; bottom: -13px; background: var(--accent); color: #06070e; border-radius: 50%; width: 44px; height: 44px; box-shadow: 0 3px 14px #0004 }
+.more-reports { display: grid; grid-template-columns: repeat(3,1fr); gap: 4%; margin-top: clamp(56px,5.55vw,92px) }
+.other-report { display: grid; align-content: start; gap: 7px; padding: 26px 0 5px; border-top: 1px solid #ffffff36; transition: border-color .24s }
+.other-title { display: flex; align-items: center; justify-content: space-between; color: var(--accent) }
+.other-title strong { font: 540 clamp(25px,2.3vw,40px)/1.1 var(--display); letter-spacing: -.025em }
+.other-title svg { transition: transform .25s }
+.other-report:hover { border-color: var(--accent) }
+.other-report:hover svg { transform: translate(2px,-3px) }
+.other-label { font-size: .97rem; font-weight: 650 }
+.other-detail { color: var(--muted); font-size: clamp(.76rem,.94vw,.95rem); margin-top: 4px }
+.replay-actions,.sound,.receipt-logo { display: flex; align-items: center; gap: 10px }
+.replay-actions { gap: clamp(16px,2vw,32px); margin-top: 32px }
+.replay-actions .cta { gap: 10px }
+.replay-actions .cta[aria-disabled=true] { cursor: default }
+.replay-actions .cta:hover svg { transform: scale(1.12) }
+.sound { font-weight: 650; font-size: .87rem; min-height: 44px }
+.sound[aria-pressed=true],.sound:hover { color: var(--accent) }
+.shopify .report-preview { width: min(86%,435px,33vw) }
+.shopify .stage { min-height: 342px }
+.print { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; animation: print-sale 2.95s both }
+.print:before { content: ''; position: absolute; width: min(100%,350px); height: 4px; top: calc(50% - 150px); background: var(--accent); box-shadow: 0 0 18px #a8ff46; animation: scan .86s var(--ease) both }
+[data-playing=true] .report-preview { animation: uncover 2.95s var(--ease) both }
+.printer { width: min(94%,314px); overflow: hidden }
+.receipt {
+  background: #f2f8eb; color: #101e14; height: 300px; text-align: center; padding: 20px 18px;
+  font-size: .89rem; animation: print-out .71s var(--ease) .34s both;
+  mask: linear-gradient(black 0 0) center top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, black 90deg, transparent 0) center bottom/16px 9px repeat-x;
+}
+.receipt-logo { font: italic 780 1.55rem var(--display); justify-content: center; letter-spacing: -.05em; margin-bottom: 5px }
+.receipt-logo img { filter: brightness(.65) saturate(1.6) }
+.order-count { border-block: 1px dashed #51574a80; padding: 10px; font-weight: 700; margin: 16px 0 }
+.total { animation: settle-total .23s ease-out .89s both }
+.total strong { display: block; font: 640 clamp(27px,3vw,37px)/1.4 var(--display); letter-spacing: -.035em }
+.barcode { margin: 12px auto 0; width: 74%; height: 28px; background: repeating-linear-gradient(90deg,#152113 0 2px,transparent 2px 4px,#152113 4px 7px,transparent 7px 8px,#152113 8px 9px,transparent 9px 14px) }
+@keyframes scan { 0% { opacity: 0; transform: scaleX(0) translateY(150px) } 24% { opacity: 1; transform: translateY(150px) } 60%,80% { opacity: 1; transform: none } 100% { opacity: 0 } }
+@keyframes print-out { from { transform: translateY(-100%) } }
+@keyframes print-sale { 0%,72% { opacity: 1; transform: none } 90%,100% { transform: translateY(-36px) scale(.95); opacity: 0 } }
+@keyframes settle-total { from { opacity: 0; transform: translateY(-10px) scale(1.06) } }
+@keyframes uncover { 0%,100% { opacity: 1; transform: none } 12%,74% { opacity: .08; transform: scale(.89) } }
+body:has(dialog[open]) { overflow: hidden }
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 18px; border: 0; background: transparent; color: var(--paper) }
+.lightbox[open] { display: grid; place-items: center }
+.lightbox::backdrop { background: #07090fe6; backdrop-filter: blur(6px) }
+.lightbox-panel { width: fit-content; max-width: min(1280px,100%); background: #171a22; border: 1px solid var(--line); border-radius: 8px; padding: 12px }
+.lightbox-panel > img { display: block; width: auto; height: auto; max-width: 100%; max-height: 71svh; margin: auto; object-fit: contain }
+.lightbox-bar,.lightbox-foot { justify-content: space-between; gap: 12px; font-size: .86rem }
+.lightbox-bar { padding: 0 2px 10px }
+.lightbox-foot { padding: 12px 2px 0; color: #d0cdd8; font-size: .78rem }
+.lightbox-bar button { border: 1px solid var(--line); border-radius: 4px; background: none; padding: 7px 10px }
+.lightbox-foot a { color: var(--lavender); white-space: nowrap }
+.lightbox-bar,.lightbox-foot,.lightbox-bar button,.lightbox-foot a { display: flex; align-items: center; gap: 9px }
+.lightbox-foot a,.lightbox-bar button { min-height: 44px; flex-shrink: 0 }
+.lightbox-panel { background: #11101b; animation: enlarge .27s var(--ease) }
+@keyframes enlarge { from { opacity: .2; transform: scale(.95) } }
+@media (min-width: 761px) and (max-width: 930px) {
+  .feature { grid-template-columns: 46% 48%; gap: 6% }
+  .sound { font-size: .75rem; gap: 5px }
+  .replay-actions .cta { font-size: .8rem; padding-inline: 13px }
+  .other-title strong { font-size: 2.5vw }
+  .other-label { font-size: .84rem }
+}
+@media (max-width: 760px) {
+  .feature { grid-template-columns: 1fr; gap: 38px }
+  .feature h2 { max-width: 15ch }
+  .feature-value { font-size: 58px }
+  .section-desc,.feature-detail { font-size: .9rem }
+  .section-desc { margin-top: 15px }
+  .stage::before { inset-inline: -4% }
+  .report-preview { width: 94% }
+  .shopify .report-preview { width: min(87%,335px) }
+  .shopify .stage { min-height: 312px }
+  .shopify .feature-value { font-size: min(11.5vw,58px) }
+  .expand { width: 40px; height: 40px }
+  .more-reports { grid-template-columns: 1fr; gap: 0; margin-top: 42px }
+  .other-report { padding: 20px 0; gap: 3px }
+  .other-report:last-child { padding-bottom: 0 }
+  .other-label { font-size: .87rem }
+  .other-detail { font-size: .76rem }
+  .replay-actions { margin-top: 23px; gap: 21px }
+  .sound { font-size: .8rem; gap: 7px }
+  .lightbox { padding: 8px }
+  .lightbox-panel { padding: 8px }
+  .lightbox-bar,.lightbox-foot { font-size: .73rem }
+  .lightbox-foot a { gap: 4px }
+  .total strong { font-size: 32px }
+}
