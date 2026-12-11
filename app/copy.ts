@@ -2,7 +2,7 @@ export type Language = 'sr' | 'en'
 
 const sr = {
   nav: ['Rezultati', 'Kako radim', 'Kontakt'],
-  navigation: 'Glavna navigacija', language: 'Jezik', home: 'Na početak', skip: 'Pređi na sadržaj',
+  navigation: 'Glavna navigacija', language: 'Jezik', home: 'Nazad na vrh', skip: 'Pređi na sadržaj',
   role: 'Facebook Ads specijalista',
   intro: 'Vodim Facebook kampanje za leadove i prodaju. Budžet povećavam kad brojke to opravdaju.',
   cta: 'Pogledaj rezultate', lifetime: 'leadova generisanih preko Facebook oglasa tokom karijere',
