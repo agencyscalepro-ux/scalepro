@@ -2,24 +2,24 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-intro] .intro-scene {
     display: flex; position: fixed; inset: 0; z-index: 30; overflow: hidden;
-    animation: leave 1.15s step-end both;
+    animation: leave 3.15s step-end both;
   }
   .intro-scene::before,.intro-scene::after {
     content: ''; position: absolute; left: 0; right: 0; height: 2px; top: calc(50% + clamp(27px,3vw,56px)); z-index: 1;
     background: linear-gradient(90deg,transparent 10%,#c7e6ff 44%,white 51%,#d1ff9b 60%,transparent 90%);
-    filter: drop-shadow(0 0 7px #fff); animation: meet .39s ease-in-out .49s both;
+    filter: drop-shadow(0 0 7px #fff); animation: meet .39s ease-in-out 2.49s both;
   }
-  .intro-scene::after { animation-direction: reverse; animation-delay: .51s }
+  .intro-scene::after { animation-direction: reverse; animation-delay: 2.51s }
   #skip-intro {
     position: absolute; z-index: 2; right: 5%; top: 4%; display: flex; align-items: center;
     min-height: 44px; gap: 10px; font-size: .86rem; font-weight: 700; padding: 0 16px;
-    background: #08122140; animation: dismiss-skip .14s ease .72s both; color: white; border: 1px solid #ffffff7a; border-radius: 99px;
+    background: #08122140; animation: dismiss-skip .14s ease 2.72s both; color: white; border: 1px solid #ffffff7a; border-radius: 99px;
   }
   .counter {
     flex: 1; display: flex; will-change: transform; flex-direction: column; align-items: center; justify-content: center;
     font-size: clamp(12px,1.25vw,24px); color: #fff;
     background: radial-gradient(ellipse at 95% 60%,#247fff,#0866ed 47%,#043ca1);
-    animation: split .39s cubic-bezier(.68,0,.18,1) .71s both;
+    animation: split .39s cubic-bezier(.68,0,.18,1) 2.71s both;
   }
   .shop-counter { background: radial-gradient(ellipse at 5% 60%,#78a930,#477716 55%,#2f580e); --direction: 1 }
   .counter > div { display: flex; align-items: center; gap: .6em; font-weight: 700 }
@@ -31,12 +31,12 @@
   .reel { overflow: hidden; height: 1.12em; width: .62em; text-align: center; letter-spacing: 0 }
   .reel > span { display: block; will-change: transform; animation: roll .49s cubic-bezier(.16,.54,.23,1) both }
   .shop-counter .reel > span { animation-duration: .55s; animation-timing-function: cubic-bezier(.56,.02,.22,1) }
-  [data-intro] .hero-copy,[data-intro] .hero-metric { animation: focus-in .48s var(--ease) .71s both }
-  [data-intro] .wave-depth img,[data-intro] .ordinates { animation: fill-in .48s var(--ease) .77s both }
-  [data-intro] .light-path { display: inline; stroke-width: 2.5; transform-origin: 50% 62%; animation: bend .4s cubic-bezier(.4,0,.22,1) .78s both }
-  .rail { animation: fade-rail .36s ease .9s forwards }
-  .rail.two { transform-origin: 50% 62%; animation: merge .35s var(--ease) .72s both,fade-rail .36s ease .9s forwards }
-  .pulse { stroke-width: 4; stroke-dasharray: .085 1; animation: follow .57s ease-in-out .88s both }
+  [data-intro] .hero-copy,[data-intro] .hero-metric { animation: focus-in .48s var(--ease) 2.71s both }
+  [data-intro] .wave-depth img,[data-intro] .ordinates { animation: fill-in .48s var(--ease) 2.77s both }
+  [data-intro] .light-path { display: inline; stroke-width: 2.5; transform-origin: 50% 62%; animation: bend .4s cubic-bezier(.4,0,.22,1) 2.78s both }
+  .rail { animation: fade-rail .36s ease 2.9s forwards }
+  .rail.two { transform-origin: 50% 62%; animation: merge .35s var(--ease) 2.72s both,fade-rail .36s ease 2.9s forwards }
+  .pulse { stroke-width: 4; stroke-dasharray: .085 1; animation: follow .57s ease-in-out 2.88s both }
 }
 @media (max-width: 760px) {
   [data-intro] .light-path { transform-origin: 50% 23% }

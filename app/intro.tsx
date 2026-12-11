@@ -18,7 +18,7 @@ const firstVisit = `(function () {
     }
     skip.addEventListener('click', finish);
     addEventListener('pagehide', finish);
-    setTimeout(finish, 1550);
+    setTimeout(finish, 3550);
     root.setAttribute('data-intro','');
   } catch {}
 })();`
