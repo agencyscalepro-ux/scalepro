@@ -80,11 +80,19 @@ export function Effects() {
     document.querySelectorAll('[data-enter]').forEach(el => enter.observe(el))
     const steps = Array.from(document.querySelectorAll<HTMLElement>('.steps li'))
     const field = document.querySelector<HTMLElement>('.signal-field')
+    const stage = document.querySelector<HTMLElement>('.proof-stage')
+    const shopify = document.getElementById('shopify')
+    const reduced = matchMedia(reducedQuery)
     const desktop = matchMedia('(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     let frame = 0
     const update = () => {
       frame = 0
       const active = steps.filter(el => el.getBoundingClientRect().top < innerHeight * .53).pop() ?? steps[0]
+      if (stage && shopify && !reduced.matches) {
+        const progress = Math.max(0, Math.min(1, (.92 - shopify.getBoundingClientRect().top / innerHeight) / .8))
+        const blend = (progress * progress * (3 - 2 * progress)).toFixed(3)
+        if (stage.style.getPropertyValue('--shopify-blend') !== blend) stage.style.setProperty('--shopify-blend', blend)
+      }
       steps.forEach(el => el.classList.toggle('active', el === active))
       if (desktop.matches && scrollY <= innerHeight) field?.style.setProperty('--depth', Math.round(scrollY * .055) + 'px')
     }
@@ -97,12 +105,17 @@ export function Effects() {
       field.style.setProperty('--look-y', ((e.clientY - rect.top) / rect.height * 8 - 4) + 'px')
     }
     update()
+    stage?.setAttribute('data-scroll-color', '')
+    reduced.addEventListener('change', schedule)
     addEventListener('scroll', schedule, { passive: true })
     addEventListener('resize', schedule)
     field?.addEventListener('pointermove', follow)
     field?.addEventListener('pointerleave', reset)
     return () => {
       enter.disconnect(); cancelAnimationFrame(frame)
+      stage?.removeAttribute('data-scroll-color')
+      stage?.style.removeProperty('--shopify-blend')
+      reduced.removeEventListener('change', schedule)
       removeEventListener('scroll', schedule); removeEventListener('resize', schedule)
       field?.removeEventListener('pointermove', follow); field?.removeEventListener('pointerleave', reset)
     }

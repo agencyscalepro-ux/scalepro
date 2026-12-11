@@ -34,7 +34,7 @@ export function Portfolio({ lang }: { lang: Language }) {
       <section className="career shell" id="brojke" data-section aria-label={t.career}>
         {t.stats.map(([value, unit, label]) => <div className="stat" key={label}><p className="stat-value">{value}{unit && <small> {unit}</small>}</p><p>{label}</p></div>)}
       </section>
-      {(['meta', 'shopify'] as const).map(platform => {
+      <div className="proof-stage">{(['meta', 'shopify'] as const).map(platform => {
         const meta = platform === 'meta'
         const source = meta ? 'Meta Ads Manager' : 'Shopify Analytics'
         return <section key={platform} id={platform} data-section className={'proof ' + platform}>
@@ -49,13 +49,12 @@ export function Portfolio({ lang }: { lang: Language }) {
             <ReportGallery items={reports[platform]} platform={source} expand={t.expand} close={t.close} original={t.original}/>
           </div>
         </section>
-      })}
+      })}</div>
       <section id="pristup" data-section className="approach">
         <div className="shell approach-layout">
           <div className="process-heading">
             <p className="kicker"><span className="rule"/>{t.process}</p>
             <h2>{t.processTitle}</h2>
-            <div className="portrait"><Image src="/david.webp" alt="David Kostadinović" width={871} height={1258} sizes="(max-width: 680px) 72px, 200px"/><span aria-hidden="true">DK<span>.</span></span></div>
           </div>
           <ol className="steps">{t.steps.map(([title, detail], i) => <li key={title}>
             <span className="step-no" aria-hidden="true">0{i + 1}</span><div><h3>{title}</h3><p>{detail}</p></div>
@@ -71,7 +70,10 @@ export function Portfolio({ lang }: { lang: Language }) {
           <a href="https://www.instagram.com/david.kkosta/">@david.kkosta <span aria-hidden="true">↗</span></a>
           <a href="mailto:scaleproagency@gmail.com">scaleproagency@gmail.com <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="signature"><span>David Kostadinović<span className="dot">.</span></span><a href="#meta" aria-label={count + ' · ' + t.metricLink}>{count} <small>{lang === 'sr' ? 'leadova' : 'leads'}</small></a></div>
+        <div className="signature">
+          <span>David Kostadinović<span className="dot">.</span></span>
+          <a href="#pocetna">{t.home}<span aria-hidden="true">↑</span></a>
+        </div>
       </div>
     </footer>
   </>
