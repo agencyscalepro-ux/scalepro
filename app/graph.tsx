@@ -2,16 +2,18 @@
 
 import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { Language } from './copy'
-import { spend, revenue, last, percent } from './series'
+import { averageRoas, spend, revenue, last, percent } from './series'
 
 const labels = {
   sr: {
     revenue: 'Prihod', spend: 'Potrošnja na oglase', label: 'Simulacija',
+    average: 'Prosečan ROAS',
     explore: 'Simulacija prihoda, potrošnje na oglase i ROAS-a',
     help: 'Koristi strelice za promenu tačke na grafikonu, a Escape za zatvaranje.',
   },
   en: {
     revenue: 'Revenue', spend: 'Ad spend', label: 'Simulation',
+    average: 'Average ROAS',
     explore: 'Revenue, ad spend and ROAS simulation',
     help: 'Use the arrow keys to explore the chart and Escape to dismiss.',
   },
@@ -72,6 +74,7 @@ export function Graph({ lang }: { lang: Language }) {
   const total = currency.format(sales)
   const spent = currency.format(cost)
   const roas = ratio.format(sales / cost) + '×'
+  const average = useMemo(() => t.average + ' ' + averageRoas.toLocaleString(locale, { maximumFractionDigits: 1 }) + '×', [locale, t])
 
   useEffect(() => {
     const el = plot.current!
@@ -145,7 +148,7 @@ export function Graph({ lang }: { lang: Language }) {
       <div className="order-light" aria-hidden="true"/>
       <Lines/>
       <div className="plot-control" role="slider" tabIndex={0}
-        aria-label={t.explore} aria-description={t.help} aria-valuemin={1} aria-valuemax={last+1}
+        aria-label={t.explore} aria-description={average + '. ' + t.help} aria-valuemin={1} aria-valuemax={last+1}
         aria-valuenow={Math.round(x)+1} aria-valuetext={t.revenue + ' ' + total + ', ' + t.spend + ' ' + spent + ', ROAS ' + roas}
         onPointerDown={point} onPointerMove={point} onPointerCancel={() => inspect(null)}
         onPointerLeave={e => { if (e.pointerType !== 'touch') inspect(null) }}
@@ -157,7 +160,7 @@ export function Graph({ lang }: { lang: Language }) {
         <i className="order" style={{ top: percent(sales) + '%' }}/>
         <i className="lead" style={{ top: percent(cost) + '%' }}/>
         <div className="readout" data-side={x > last*.65 ? 'left' : 'right'} data-mobile={x > last*.5 ? 'left' : 'right'}>
-          <p>{t.label}</p>
+          <p>{t.label}<span>{average}</span></p>
           <div><span className="revenue-label">{t.revenue}</span><b>{total}</b></div>
           <div><span className="spend-label">{t.spend}</span><b>{spent}</b></div>
           <div>ROAS<b>{roas}</b></div>
