@@ -57,6 +57,25 @@ export function Effects() {
     const wave = hero?.querySelector<HTMLElement>('.wave')
     if (!hero || !wave) return
     const desktop = matchMedia('(min-width: 840px) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    const shopify = document.getElementById('shopify')
+    const stage = shopify?.parentElement
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    function blend() {
+      frame = 0
+      if (!shopify || !stage || reduced.matches) return
+      const progress = Math.max(0, Math.min(1, (.92 - shopify.getBoundingClientRect().top / innerHeight) / .8))
+      stage.style.setProperty('--blend', (progress * progress * (3 - 2 * progress)).toFixed(3))
+    }
+    function queueBlend() {
+      if (!frame) frame = requestAnimationFrame(blend)
+    }
+    blend()
+    addEventListener('scroll', queueBlend, { passive: true })
+    addEventListener('resize', queueBlend)
+    reduced.addEventListener('change', queueBlend)
+    const observer = new ResizeObserver(queueBlend)
+    observer.observe(document.body)
     const follow = (event: PointerEvent) => {
       if (!desktop.matches) return
       wave.style.setProperty('--x', (event.clientX / innerWidth - .5) * 17 + 'px')
@@ -67,6 +86,11 @@ export function Effects() {
     hero.addEventListener('pointerleave', reset)
     desktop.addEventListener('change', reset)
     return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      removeEventListener('scroll', queueBlend)
+      removeEventListener('resize', queueBlend)
+      reduced.removeEventListener('change', queueBlend)
       hero.removeEventListener('pointermove', follow)
       hero.removeEventListener('pointerleave', reset)
       desktop.removeEventListener('change', reset)

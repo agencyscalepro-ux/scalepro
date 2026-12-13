@@ -43,8 +43,10 @@ export function Portfolio({ lang }: { lang: Language }) {
         </div>)}
       </section>
       <Simulator lang={lang} report={reports.meta[0]}/>
-      <Reports lang={lang} items={reports.meta} platform="meta"/>
-      <Reports lang={lang} items={reports.shopify} platform="shopify"/>
+      <div className="proof-stage">
+        <Reports lang={lang} items={reports.meta} platform="meta"/>
+        <Reports lang={lang} items={reports.shopify} platform="shopify"/>
+      </div>
       <section id="pristup" data-section className="approach shell section">
         <div className="process-heading">
           <p className="kicker"><span className="rule"/>{t.process}</p>

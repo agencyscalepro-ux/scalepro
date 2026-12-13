@@ -6,6 +6,9 @@ import { campaign, type Report } from './results'
 import { Icon } from './icons'
 import { ReportLink } from './report-link'
 import { strand } from './ridge'
+import { BudgetContact, Commerce, cents, euro, initialAmounts } from './commerce'
+import { Demo } from './notifications'
+import { simulationCopy } from './simulation-copy'
 
 const typicalCents = Math.round(campaign.cost * 100)
 const higherCents = Math.round(typicalCents * 1.3)
@@ -67,10 +70,16 @@ function Curves({ leads, alternate }: { leads: number; alternate: number }) {
 export function Simulator({ lang, report }: { lang: Language; report: Report }) {
   const t = copy[lang]
   const locale = lang === 'sr' ? 'sr-Latn-RS' : 'en-GB'
-  const money = (value: number, digits = 0) => value.toLocaleString(locale, {
-    style: 'currency', currency: 'EUR', minimumFractionDigits: digits, maximumFractionDigits: digits,
-  })
+  const money = (value: number, digits = 0) => euro(lang, value, digits)
+  const labels = simulationCopy[lang]
+  const [commerce, setCommerce] = useState(false)
+  const [amounts, setAmounts] = useState(initialAmounts)
+  const [leadChanged, setLeadChanged] = useState(false)
+  const [shopChanged, setShopChanged] = useState(false)
   const [budget, setBudget] = useState(initial)
+  const selectedBudget = commerce ? cents(amounts.spend, lang) / 100 : budget
+  const showContact = (commerce ? shopChanged : leadChanged) && Number.isFinite(selectedBudget)
+  const question = commerce ? labels.ecommerceTitle : t.question
   const animation = useRef<{ stop(): void } | null>(null)
   const leads = Math.round(budget * 100 / typicalCents)
   const alternate = Math.round(budget * 100 / higherCents)
@@ -93,6 +102,7 @@ export function Simulator({ lang, report }: { lang: Language; report: Report }) 
   }, [])
 
   function changeBudget() {
+    setLeadChanged(true)
     animation.current?.stop()
     const target = reset ? initial : budget * 2
     if (!motion.current || matchMedia(reduced).matches) {
@@ -106,42 +116,55 @@ export function Simulator({ lang, report }: { lang: Language; report: Report }) 
     })
   }
 
-  return <section className="simulation shell section" data-section id="skaliranje" ref={section}>
-    <div className="sim-title">
-      <p className="kicker"><Icon name="sliders" size={18}/>{t.simulation}</p>
-      <h2>{t.question[0]}<br/>{t.question[1]}</h2>
-    </div>
-    <div className="budget">
-      <div className="budget-label"><label htmlFor="spend">{t.budget}</label><strong>{money(budget)}</strong></div>
-      <input type="range" id="spend" min={min} max={max} step={step} value={budget}
-        style={{ '--progress': (budget - min) / (max - min) * 100 + '%' } as CSSProperties}
-        aria-valuetext={money(budget)} aria-describedby="assumption"
-        onChange={e => { animation.current?.stop(); setBudget(e.currentTarget.valueAsNumber) }}/>
-      <div className="range-limits"><span>{money(min)}</span><span>{money(max)}</span></div>
-      <button type="button" className="cta" onClick={changeBudget}>
-        {reset ? t.reset : t.double}<Icon name={reset ? 'reset' : 'double'} size={18}/>
-      </button>
-    </div>
-    <div className="comparison">
-      <h3>{t.leads}</h3>
-      <div className="scenarios">
-        {[typicalCents, higherCents].map((cents, i) => <div key={cents}>
-          <p><i/>{i ? t.higher : t.actual} · {money(cents / 100, 2)}</p>
-          <strong>{(i ? alternate : leads).toLocaleString(locale)}</strong>
-        </div>)}
+  return <section className="shell section" data-section id="skaliranje" ref={section}>
+    <div className={'simulation' + (commerce ? ' commerce' : '')}>
+      <div className="sim-title">
+        <p className="kicker"><Icon name="sliders" size={18}/>{t.simulation}</p>
+        <h2>{question[0]}<br/>{question[1]}</h2>
+        <div role="group" className="goal-picker" aria-label={labels.goal}>
+          <button type="button" aria-pressed={!commerce} onClick={() => setCommerce(false)}>Lead Generation</button>
+          <button type="button" aria-pressed={commerce} onClick={() => setCommerce(true)}>E-commerce</button>
+        </div>
       </div>
-      <Curves leads={leads} alternate={alternate}/>
-      <div className="difference">
-        <span>{t.difference}</span>
-        <output htmlFor="spend">
-          <span className="sr-only">{t.leads} · {leads} / {alternate}. {t.difference} </span>
-          {(leads - alternate).toLocaleString(locale)}
-        </output>
-      </div>
+      {commerce ? <Commerce lang={lang} amounts={amounts} change={(field, text) => {
+        if (field === 'spend') setShopChanged(true)
+        setAmounts(previous => ({ ...previous, [field]: text }))
+      }}/> : <>
+        <div className="budget">
+          <div className="budget-label"><label htmlFor="spend">{t.budget}</label><strong>{money(budget)}</strong></div>
+          <input type="range" id="spend" min={min} max={max} step={step} value={budget}
+            style={{ '--progress': (budget - min) / (max - min) * 100 + '%' } as CSSProperties}
+            aria-valuetext={money(budget)} aria-describedby="assumption"
+            onChange={e => { animation.current?.stop(); setLeadChanged(true); setBudget(e.currentTarget.valueAsNumber) }}/>
+          <div className="range-limits"><span>{money(min)}</span><span>{money(max)}</span></div>
+          <button type="button" className="cta" onClick={changeBudget}>
+            {reset ? t.reset : t.double}<Icon name={reset ? 'reset' : 'double'} size={18}/>
+          </button>
+        </div>
+        <div className="comparison">
+          <h3>{t.leads}</h3>
+          <div className="scenarios">
+            {[typicalCents, higherCents].map((cents, i) => <div key={cents}>
+              <p><i/>{i ? t.higher : t.actual} · {money(cents / 100, 2)}</p>
+              <strong key={budget}>{(i ? alternate : leads).toLocaleString(locale)}</strong>
+            </div>)}
+          </div>
+          <Curves leads={leads} alternate={alternate}/>
+          <div className="difference">
+            <span>{t.difference}</span>
+            <output htmlFor="spend">
+              <span className="sr-only">{t.leads} · {leads} / {alternate}. {t.difference} </span>
+              {(leads - alternate).toLocaleString(locale)}
+            </output>
+          </div>
+        </div>
+        <div className="sim-note">
+          <p id="assumption">{t.assumption}</p>
+          <ReportLink className="proof-link" lang={lang} report={report}>{t.proof}<Icon name="diagonal" size={17}/></ReportLink>
+        </div>
+      </>}
     </div>
-    <div className="sim-note">
-      <p id="assumption">{t.assumption}</p>
-      <ReportLink className="proof-link" lang={lang} report={report}>{t.proof}<Icon name="diagonal" size={17}/></ReportLink>
-    </div>
+    {showContact && <BudgetContact lang={lang} budget={selectedBudget} commerce={commerce}/>}
+    <Demo lang={lang}/>
   </section>
 }

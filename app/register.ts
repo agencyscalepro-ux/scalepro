@@ -1,54 +1,77 @@
-// Build one short, original sample when the visitor enables sound.
-function chime(ctx: AudioContext) {
-  const rate = ctx.sampleRate
-  const buffer = ctx.createBuffer(1, Math.ceil(rate * .74), rate)
-  const samples = buffer.getChannelData(0)
+import { readSession, saveSession } from './session'
 
-  // A quick metallic latch, then two bell strikes a fifth apart.
-  function ring(start: number, hz: number, level: number, decay: number) {
-    const offset = Math.round(start * rate)
-    const end = Math.min(samples.length - offset, Math.ceil(7 * decay * rate))
-    for (let i = 0; i < end; i++) {
-      const t = i / rate
-      const envelope = Math.min(1, t / .001) * Math.exp(-t / decay)
-      samples[offset + i] += level * envelope * Math.sin(2 * Math.PI * hz * t)
-    }
-  }
+export type NoticeKind = 'order' | 'lead'
+type Sound = NoticeKind | 'receipt'
 
-  for (let i = 0; i < rate * .038; i++) {
-    samples[i] = (Math.random() * 2 - 1) * .19 * Math.exp(-i / (rate * .006))
-  }
-  ring(0, 425, .28, .012)
-  ring(0, 2960, .16, .009)
-  ring(.023, 880, .32, .052)
-  ring(.023, 2380, .09, .018)
-  ring(.146, 1318.51, .36, .084)
-  ring(.146, 3520, .085, .028)
-  return buffer
+let context: AudioContext | undefined
+let sample: Promise<AudioBuffer> | undefined
+let source: AudioScheduledSourceNode | undefined
+let enabled = false
+let request = 0
+let current: Sound | undefined
+
+function loadSample(ctx: AudioContext) {
+  sample ??= fetch('/shopify-cha-ching.mp3').then(response => {
+    if (!response.ok) throw new Error('Missing audio')
+    return response.arrayBuffer()
+  }).then(data => ctx.decodeAudioData(data)).catch(error => {
+    sample = undefined
+    throw error
+  })
+  return sample
 }
 
-export function createRegister() {
-  let context: AudioContext
+// Creating and resuming the context must happen synchronously inside the tap.
+export function enableAudio() {
+  enabled = true
+  saveSession('audio', '1')
   try {
-    context = new AudioContext({ latencyHint: 'interactive' })
-  } catch {
-    return null
-  }
-  // Resume inside the user gesture. A blocked device must never delay the replay.
-  void context.resume().catch(() => {})
-  const sample = chime(context)
-  let strike: AudioBufferSourceNode | undefined
-  return {
-    play() {
-      if (context.state !== 'running') return
-      strike?.stop()
-      strike = context.createBufferSource()
-      strike.buffer = sample
-      strike.connect(context.destination)
-      strike.start()
-    },
-    dispose() {
-      if (context.state !== 'closed') void context.close().catch(() => {})
-    },
-  }
+    context ??= new AudioContext({ latencyHint: 'interactive' })
+    void context.resume().catch(() => {})
+    void loadSample(context).catch(() => {})
+  } catch { /* Sound is optional. */ }
+}
+
+export function silence(noticesOnly = false) {
+  if (noticesOnly && current === 'receipt') return
+  request++
+  source?.stop()
+  source = undefined
+  current = undefined
+}
+
+export async function playSound(kind: Sound) {
+  if (document.hidden || (!enabled && readSession('audio') !== '1')) return
+  silence()
+  current = kind
+  const id = request
+  const start = performance.now()
+  try {
+    const ctx = context ??= new AudioContext({ latencyHint: 'interactive' })
+    if (ctx.state !== 'running') await ctx.resume()
+    const buffer = kind === 'lead' ? null : await loadSample(ctx)
+    // Drop delayed resumes, failed downloads and requests superseded by a new action.
+    if (id !== request || document.hidden || ctx.state !== 'running' || performance.now() - start > 1500) return
+    if (buffer) {
+      const clip = ctx.createBufferSource()
+      clip.buffer = buffer
+      clip.connect(ctx.destination)
+      source = clip
+      clip.start()
+    } else {
+      const tone = ctx.createOscillator()
+      const volume = ctx.createGain()
+      const now = ctx.currentTime
+      tone.frequency.setValueAtTime(720, now)
+      tone.frequency.exponentialRampToValueAtTime(960, now + .09)
+      volume.gain.setValueAtTime(0, now)
+      volume.gain.linearRampToValueAtTime(.055, now + .012)
+      volume.gain.exponentialRampToValueAtTime(.0001, now + .25)
+      tone.connect(volume).connect(ctx.destination)
+      source = tone
+      tone.start()
+      tone.stop(now + .26)
+    }
+    source.onended = () => { if (request === id) source = undefined }
+  } catch { /* Continue the visual experience if playback is blocked. */ }
 }

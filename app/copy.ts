@@ -23,8 +23,7 @@ const sr = {
   metaIntro: 'Izdvojio sam četiri izveštaja iz svojih kampanja. Otvori ih i proveri trošak i rezultat.',
   shopTitle: 'Jedan dan u prodavnici.',
   shopIntro: 'U Shopifyju proveravam koliko je prodavnica prodala kroz sve kanale. Ovo je ukupan promet tog dana.',
-  orders: 'porudžbina', total: 'Ukupna prodaja', replay: 'Pusti reprizu', playing: 'Repriza u toku',
-  sound: 'Zvuk', on: 'uključen', off: 'isključen', noAudio: 'Zvuk nije dostupan',
+  orders: 'porudžbina', total: 'Ukupna prodaja',
   expand: 'Uvećaj izveštaj', close: 'Zatvori', original: 'Otvori original',
   process: 'Kako radim', processTitle: ['Kada dodajem', 'sledećih 1.000 €?'],
   steps: [
@@ -60,8 +59,7 @@ const en: typeof sr = {
   metaIntro: 'I picked four reports from my campaigns. Open one to see what I spent and what it delivered.',
   shopTitle: 'One day in the store.',
   shopIntro: 'I check Shopify to see how much the store sold across all channels. This is the full day’s revenue.',
-  orders: 'orders', total: 'Total sales', replay: 'Watch replay', playing: 'Replaying',
-  sound: 'Sound', on: 'on', off: 'off', noAudio: 'Sound unavailable',
+  orders: 'orders', total: 'Total sales',
   expand: 'Enlarge report', close: 'Close', original: 'Open original',
   process: 'My approach', processTitle: ['When do I spend', 'the next €1,000?'],
   steps: [

@@ -1,5 +1,15 @@
-.proof { --accent: #8abaff; --wash: #288aff; background: radial-gradient(ellipse at 80% 50%, color-mix(in srgb,var(--wash) 10%,transparent),transparent 66%),#0a0d15; border-top: 1px solid var(--line) }
-.shopify { --accent: #b8ef83; --wash: #7bb643; background-color: #090f0e }
+.proof { --accent: #8abaff }
+.shopify { --accent: #b8ef83 }
+.proof-stage { position: relative; isolation: isolate; background: linear-gradient(var(--bg),#0e192b 30%,#102017 70%,var(--bg)) }
+@media (prefers-reduced-motion: no-preference) {
+  .proof-stage[style] { background: none }
+  .proof-stage[style]::before,.proof-stage[style]::after {
+    content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+    mask-image: linear-gradient(transparent,#000 13%,#000 87%,transparent);
+  }
+  .proof-stage::before { background: radial-gradient(ellipse at 80% 40%,#122544,#0a0d15 70%) }
+  .proof-stage::after { background: radial-gradient(ellipse at 68% 65%,#16341f,#090f0e 70%); opacity: var(--blend,0) }
+}
 .feature { display: grid; grid-template-columns: 43% minmax(0,1fr); gap: 7%; align-items: center }
 .section-desc,.feature-detail { font-size: clamp(.94rem,1.13vw,1.2rem); color: var(--muted); line-height: 1.6 }
 .section-desc { max-width: 44ch; margin-top: 21px }
@@ -22,13 +32,10 @@
 .other-report:hover svg { transform: translate(2px,-3px) }
 .other-label { font-size: .97rem; font-weight: 650 }
 .other-detail { color: var(--muted); font-size: clamp(.76rem,.94vw,.95rem); margin-top: 4px }
-.replay-actions,.sound,.receipt-logo { display: flex; align-items: center; gap: 10px }
-.replay-actions { gap: clamp(16px,2vw,32px); margin-top: 32px }
-.replay-actions .cta { gap: 10px }
-.replay-actions .cta[aria-disabled=true] { cursor: default }
-.replay-actions .cta:hover svg { transform: scale(1.12) }
-.sound { font-weight: 650; font-size: .87rem; min-height: 44px }
-.sound[aria-pressed=true],.sound:hover { color: var(--accent) }
+.receipt-logo { display: flex; align-items: center; gap: 10px }
+.shopify .cta.replay { gap: 10px; margin-top: clamp(23px,2.4vw,32px) }
+.replay[aria-disabled=true] { cursor: default }
+.shopify .replay:hover svg { transform: scale(1.12) }
 .shopify .report-preview { width: min(86%,435px,33vw) }
 .shopify .stage { min-height: 342px }
 .print { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; animation: print-sale 2.95s both }
@@ -68,8 +75,6 @@ body:has(dialog[open]) { overflow: hidden }
 @keyframes enlarge { from { opacity: .2; transform: scale(.95) } }
 @media (min-width: 761px) and (max-width: 930px) {
   .feature { grid-template-columns: 46% 48%; gap: 6% }
-  .sound { font-size: .75rem; gap: 5px }
-  .replay-actions .cta { font-size: .8rem; padding-inline: 13px }
   .other-title strong { font-size: 2.5vw }
   .other-label { font-size: .84rem }
 }
@@ -90,11 +95,12 @@ body:has(dialog[open]) { overflow: hidden }
   .other-report:last-child { padding-bottom: 0 }
   .other-label { font-size: .87rem }
   .other-detail { font-size: .76rem }
-  .replay-actions { margin-top: 23px; gap: 21px }
-  .sound { font-size: .8rem; gap: 7px }
   .lightbox { padding: 8px }
   .lightbox-panel { padding: 8px }
   .lightbox-bar,.lightbox-foot { font-size: .73rem }
   .lightbox-foot a { gap: 4px }
   .total strong { font-size: 32px }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-playing=true] .report-preview { opacity: .08 }
 }

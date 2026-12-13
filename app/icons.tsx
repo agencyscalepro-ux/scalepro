@@ -10,8 +10,7 @@ const icons = {
   time: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2.5',
   expand: 'M14 4h6v6m-6 0 6-6M4 14v6h6m-6 0 6-6',
   play: 'M6 4v16l13-8Z',
-  mute: 'M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5',
-  sound: 'M3 9h4l5-4v14l-5-4H3ZM16 9a4.5 4.5 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12',
+  pause: 'M8 5v14M16 5v14',
   reset: 'M3 11a9 9 0 1 1 2.5 7M3 5v6h6',
   double: 'm5 5 7 7-7 7m8-14 7 7-7 7',
 }

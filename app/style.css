@@ -1,6 +1,7 @@
 @import "./intro.css";
 @import "./simulator.css";
 @import "./reports.css";
+@import "./demo.css";
 
 :root {
   color-scheme: dark;

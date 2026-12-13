@@ -17,6 +17,7 @@ export function Graph() {
           <path d={ridge} className="rail two" stroke="url(#beam)" pathLength="1"/>
           <path d={ridge} className="pulse" stroke="#fff" pathLength="1"/>
         </g>
+        <path className="event-pulse" d={ridge} pathLength="1" strokeLinecap="round"/>
       </svg>
     </div>
   </div>
