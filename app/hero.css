@@ -105,6 +105,8 @@
   .lead-value { font-size: min(14.5vw,72px) }
 }
 @media (prefers-reduced-motion: no-preference) {
+  [data-intro] header,[data-reveal] header { backdrop-filter: none }
+  [data-intro] .mask > span,[data-reveal] .mask > span { will-change: transform }
   [data-intro] .mask > span { transform: translateY(110%) }
   [data-reveal] .mask > span { animation: typeset .44s cubic-bezier(.17,.79,.2,1) both }
   [data-reveal] .mask + .mask > span { animation-delay: .06s }

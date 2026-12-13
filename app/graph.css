@@ -115,13 +115,20 @@
   .readout div { margin-top: 4px }
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-intro] .trace { opacity: 0 }
-  [data-reveal] .trace { animation: trace-in .95s cubic-bezier(.33,0,.18,1) .15s both }
-  [data-reveal] .lead .trace { animation-delay: .18s; animation-duration: .78s }
+  /* Slide a fixed mask over a counter-translated line. Its glow can stay
+     rasterized while the compositor reveals the curve. */
+  [data-intro] .track,[data-reveal] .track { clip-path: inset(-64px -8% -80px 0) }
+  [data-intro] .track { transform: translateX(-110%) }
+  [data-reveal] .track,[data-reveal] .trace {
+    will-change: transform;
+    animation: trace-in .95s cubic-bezier(.33,0,.18,1) .15s both;
+  }
+  [data-reveal] .track.lead,[data-reveal] .lead .trace { animation-delay: .18s; animation-duration: .78s }
+  [data-reveal] .trace { --from: 110% }
   [data-reveal] .spark { animation: spark .4s ease-out 1.2s both }
   .end:after { animation: glimmer 5s ease-in-out infinite alternate; animation-play-state: paused }
   [data-visible] .end:after { animation-play-state: running }
 }
 @keyframes glimmer { to { opacity: .12; transform: scale(1.16) } }
-@keyframes trace-in { from { clip-path: inset(-20% 101% -20% 0) } to { clip-path: inset(-20% -8% -20% 0) } }
+@keyframes trace-in { from { transform: translateX(var(--from,-110%)) } to { transform: translateX(0%) } }
 @keyframes spark { 35% { opacity: .6; transform: scale(.7) } to { opacity: 0; transform: scale(1.4) } }
