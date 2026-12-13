@@ -122,8 +122,8 @@ export function Simulator({ lang, report }: { lang: Language; report: Report }) 
         <p className="kicker"><Icon name="sliders" size={18}/>{t.simulation}</p>
         <h2>{question[0]}<br/>{question[1]}</h2>
         <div role="group" className="goal-picker" aria-label={labels.goal}>
-          <button type="button" aria-pressed={!commerce} onClick={() => setCommerce(false)}>Lead Generation</button>
-          <button type="button" aria-pressed={commerce} onClick={() => setCommerce(true)}>E-commerce</button>
+          <button type="button" aria-pressed={!commerce} onClick={() => setCommerce(false)}>{lang === 'sr' ? 'Leadovi' : 'Lead generation'}</button>
+          <button type="button" aria-pressed={commerce} onClick={() => setCommerce(true)}>{lang === 'sr' ? 'Onlajn prodaja' : 'E-commerce'}</button>
         </div>
       </div>
       {commerce ? <Commerce lang={lang} amounts={amounts} change={(field, text) => {

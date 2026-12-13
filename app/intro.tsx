@@ -9,19 +9,47 @@ const firstVisit = `(function () {
   try {
     if (sessionStorage.getItem('dk-seen')) return;
     sessionStorage.setItem('dk-seen','1');
-    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    if (location.hash || reduce.matches) return;
     var skip = document.getElementById('skip-intro');
     var scene = skip.parentElement;
     function onEnd(event) {
       if (event.animationName === 'leave') finish();
     }
-    function finish() {
+    function finish(event) {
       root.removeAttribute('data-intro');
       scene.removeEventListener('animationend', onEnd);
       clearTimeout(fallback);
       skip.removeEventListener('click', finish);
       removeEventListener('pagehide', finish);
+      document.removeEventListener('focusin', focus);
+      reduce.removeEventListener('change', finish);
+      if (reduce.matches || document.hidden || (event && event.type === 'pagehide')) return;
+      // Keep the server-rendered number in flow for stable width and screen readers.
+      var format = new Intl.NumberFormat(root.lang === 'en' ? 'en-GB' : 'sr-Latn-RS');
+      var figure = document.querySelector('.lead-figure');
+      if (!figure) return;
+      var start = performance.now();
+      root.setAttribute('data-reveal', '');
+      function count(now) {
+        var t = Math.max(0, Math.min(1, (now - start - 250) / 950));
+        if (t >= 1 || reduce.matches || document.hidden || scrollY > innerHeight) {
+          figure.removeAttribute('data-count');
+          return;
+        }
+        var n = Math.floor(55000 * (1 - Math.pow(1 - t, 3)));
+        var value = format.format(n);
+        if (figure.getAttribute('data-count') !== value) figure.setAttribute('data-count', value);
+        requestAnimationFrame(count);
+      }
+      count(start);
+      setTimeout(function () { root.removeAttribute('data-reveal') }, 1650);
     }
+    function focus(event) {
+      if (!scene.contains(event.target)) finish();
+    }
+    document.addEventListener('focusin', focus);
+    reduce.addEventListener('change', finish);
     skip.addEventListener('click', finish);
     addEventListener('pagehide', finish);
     scene.addEventListener('animationend', onEnd);
@@ -57,7 +85,7 @@ export function Intro({ lang }: { lang: Language }) {
       </div>
       <div className="counter shop-counter" aria-hidden="true">
         <div><Image src="/shopify.svg" width={32} height={39} alt="" loading="eager"/> {sr ? 'Prodaja na Shopifyju' : 'Shopify sales'}</div>
-        <Counter value={daily.sales.toLocaleString(locale) + ' ' + daily.currency}/>
+        <Counter value={sr ? daily.sales.toLocaleString(locale) + ' RSD' : 'RSD ' + daily.sales.toLocaleString(locale)}/>
         <p>Shopify Analytics</p>
         <span>{sr ? 'Dnevna prodaja · ' : 'Daily sales · '}{date}</span>
       </div>

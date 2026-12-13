@@ -1,5 +1,6 @@
 'use client'
 
+import './ambience.css'
 import { Icon, Monogram } from './icons'
 import { useEffect, useRef, useState } from 'react'
 import type { Language } from './copy'
@@ -52,49 +53,53 @@ export function Navigation({ lang, labels, navigation, language, home, contact }
 }
 
 export function Effects() {
+  const blue = useRef<HTMLDivElement>(null)
+  const green = useRef<HTMLDivElement>(null)
+
   useEffect(() => {
-    const hero = document.querySelector<HTMLElement>('.hero')
-    const wave = hero?.querySelector<HTMLElement>('.wave')
-    if (!hero || !wave) return
-    const desktop = matchMedia('(min-width: 840px) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    const meta = document.getElementById('meta')
     const shopify = document.getElementById('shopify')
-    const stage = shopify?.parentElement
+    const approach = document.getElementById('pristup')
+    const footer = document.getElementById('kontakt')
+    if (!meta || !shopify || !approach || !footer) return
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
-    function blend() {
+
+    // Crossfade two stationary layers as each new section fills the viewport.
+    // The footer can be shorter than the screen, so use its own height as a limit.
+    function progress(section: HTMLElement) {
+      const { top, height } = section.getBoundingClientRect()
+      const t = Math.max(0, Math.min(1, (innerHeight - top) / (Math.min(height, innerHeight) * .86)))
+      return t * t * (3 - 2 * t)
+    }
+    const blend = () => {
       frame = 0
-      if (!shopify || !stage || reduced.matches) return
-      const progress = Math.max(0, Math.min(1, (.92 - shopify.getBoundingClientRect().top / innerHeight) / .8))
-      stage.style.setProperty('--blend', (progress * progress * (3 - 2 * progress)).toFixed(3))
+      if (reduced.matches || !blue.current || !green.current) return
+      const start = progress(meta)
+      const switchColor = progress(shopify)
+      const end = progress(approach)
+      const contact = progress(footer)
+      blue.current.style.opacity = (start * (1 - switchColor) + contact * .7).toFixed(3)
+      green.current.style.opacity = (switchColor * (1 - end) + contact * .8).toFixed(3)
     }
-    function queueBlend() {
-      if (!frame) frame = requestAnimationFrame(blend)
-    }
+    const queue = () => { if (!reduced.matches && !frame) frame = requestAnimationFrame(blend) }
     blend()
-    addEventListener('scroll', queueBlend, { passive: true })
-    addEventListener('resize', queueBlend)
-    reduced.addEventListener('change', queueBlend)
-    const observer = new ResizeObserver(queueBlend)
+    addEventListener('scroll', queue, { passive: true })
+    addEventListener('resize', queue)
+    reduced.addEventListener('change', queue)
+    const observer = new ResizeObserver(queue)
     observer.observe(document.body)
-    const follow = (event: PointerEvent) => {
-      if (!desktop.matches) return
-      wave.style.setProperty('--x', (event.clientX / innerWidth - .5) * 17 + 'px')
-      wave.style.setProperty('--y', (event.clientY / innerHeight - .5) * 23 + 'px')
-    }
-    const reset = () => { wave.style.removeProperty('--x'); wave.style.removeProperty('--y') }
-    hero.addEventListener('pointermove', follow)
-    hero.addEventListener('pointerleave', reset)
-    desktop.addEventListener('change', reset)
     return () => {
       observer.disconnect()
       cancelAnimationFrame(frame)
-      removeEventListener('scroll', queueBlend)
-      removeEventListener('resize', queueBlend)
-      reduced.removeEventListener('change', queueBlend)
-      hero.removeEventListener('pointermove', follow)
-      hero.removeEventListener('pointerleave', reset)
-      desktop.removeEventListener('change', reset)
+      removeEventListener('scroll', queue)
+      removeEventListener('resize', queue)
+      reduced.removeEventListener('change', queue)
     }
   }, [])
-  return null
+
+  return <div aria-hidden="true" className="ambience">
+    <div ref={blue} className="meta-light"/>
+    <div ref={green} className="shopify-light"/>
+  </div>
 }

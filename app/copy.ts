@@ -5,9 +5,10 @@ const sr = {
   contact: 'Kontakt', navigation: 'Glavna navigacija', language: 'Jezik',
   home: 'Nazad na vrh', skip: 'Pređi na sadržaj', skipIntro: 'Preskoči uvod',
   role: 'Facebook Ads specijalista',
-  intro: 'Vodim Facebook kampanje za leadove i prodaju. Pratim cenu kupca dok povećavam budžet.',
+  intro: 'Skaliram onlajn prodavnice uz Facebook oglase i držim cenu kupca pod kontrolom.',
   cta: 'Pogledaj rezultate', try: 'Isprobaj skaliranje',
-  lifetime: ['leadova generisanih preko', 'Facebook oglasa'],
+  lifetime: ['leadova koje sam generisao preko', 'Facebook oglasa tokom karijere.'],
+  metricLink: '55.000+ leadova preko Facebook oglasa tokom karijere. Pogledaj Meta rezultate.',
   career: 'Moji rezultati kroz godine',
   stats: [
     ['1.000.000', 'Budžet kojim sam upravljao'],
@@ -32,8 +33,8 @@ const sr = {
     ['Povećavam u koracima.', 'Kad cena kupca ostane ispod granice nekoliko dana, dodam deo budžeta. Pre sledećeg koraka proverim koliko su me koštali dodatni kupci.'],
   ],
   footerLine: 'Šta bi tvoj budžet mogao da uradi?',
-  title: 'David Kostadinović | Facebook Ads za leadove i prodaju',
-  description: 'Vodim Facebook kampanje za leadove i prodaju. 55.000+ leadova generisanih preko Facebook oglasa. Isprobaj skaliranje i pogledaj moje Meta i Shopify izveštaje.',
+  title: 'David Kostadinović | Facebook Ads specijalista za e-commerce',
+  description: 'Generisao sam više od 55.000 leadova preko Facebook oglasa. Pogledaj Meta i Shopify izveštaje i isprobaj kako budžet utiče na prodaju i cenu kupca.',
 }
 
 const en: typeof sr = {
@@ -41,9 +42,10 @@ const en: typeof sr = {
   contact: 'Contact', navigation: 'Main navigation', language: 'Language',
   home: 'Back to top', skip: 'Skip to content', skipIntro: 'Skip intro',
   role: 'Facebook Ads specialist',
-  intro: 'I run Facebook ads for leads and sales. I track the cost of each new customer as I scale.',
+  intro: 'I grow online stores with Facebook ads while keeping acquisition costs in check.',
   cta: 'View results', try: 'Try scaling',
-  lifetime: ['leads generated through', 'Facebook Ads'],
+  lifetime: ['leads I’ve generated through', 'Facebook ads over my career.'],
+  metricLink: '55,000+ leads from Facebook ads over my career. View Meta results.',
   career: 'My career in numbers',
   stats: [
     ['1,000,000', 'Ad spend I’ve managed'],
@@ -68,8 +70,8 @@ const en: typeof sr = {
     ['I scale in steps.', 'Once the cost per customer stays under my limit for a few days, I raise spend a little. Before the next increase, I check what those extra customers cost.'],
   ],
   footerLine: 'What could your budget do?',
-  title: 'David Kostadinović | Facebook Ads for leads and sales',
-  description: 'I run Facebook Ads for leads and sales. 55,000+ leads generated through Facebook Ads. Try scaling a budget and explore my Meta and Shopify reports.',
+  title: 'David Kostadinović | Facebook Ads Specialist for E-commerce',
+  description: 'I’ve generated over 55,000 leads with Facebook ads. Explore my Meta and Shopify reports and see how scaling your budget affects sales and acquisition costs.',
 }
 
 export const copy = { sr, en }

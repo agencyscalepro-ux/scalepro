@@ -16,18 +16,32 @@ function price(previous: number) {
 }
 
 function pulse(kind: NoticeKind) {
-  const beam = document.querySelector<SVGPathElement>('.event-pulse')
-  if (!beam || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const rect = beam.getBoundingClientRect()
-  if (rect.bottom <= 0 || rect.top >= innerHeight) return
-  beam.style.stroke = kind === 'order' ? '#91ff93' : '#53adff'
-  beam.getAnimations().forEach(animation => animation.cancel())
+  const plot = document.querySelector<HTMLElement>('.plot[data-visible]')
+  if (!plot || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const track = plot.querySelector('.track.' + kind)
+  const beam = track?.querySelector('.event-pulse')
+  if (!beam) return
+  const bounds = beam.getBoundingClientRect()
+  if (bounds.bottom <= 0 || bounds.top >= innerHeight) return
+  // Retrigger only our effects, without restarting the hero reveal or the clock.
+  plot.getAnimations({ subtree: true }).forEach(a => { if (a.id === 'notice') a.cancel() })
   beam.animate([
-    { strokeDashoffset: '.13', opacity: 0 },
-    { opacity: 1, offset: .18 },
-    { opacity: 1, offset: .8 },
+    { strokeDashoffset: '.105', opacity: 0 },
+    { opacity: 1, offset: .15 },
+    { opacity: 1, offset: .82 },
     { strokeDashoffset: '-1', opacity: 0 },
-  ], { duration: 1050, easing: 'ease-in-out' })
+  ], { id: 'notice', duration: 920, easing: 'ease-in-out' })
+  track?.querySelector('.spark')?.animate([
+    { opacity: 0, transform: 'scale(.5)' },
+    { opacity: .7, offset: .32 },
+    { opacity: 0, transform: 'scale(1.35)' },
+  ], { id: 'notice', delay: 650, duration: 550 })
+  if (kind === 'order') {
+    plot.querySelector('.order-light')?.animate(
+      [{ opacity: 0 }, { opacity: 1, offset: .6 }, { opacity: 0 }],
+      { id: 'notice', duration: 1250, easing: 'ease-in-out' }
+    )
+  }
 }
 
 // One timeout owns both deadlines. Only time spent on an unobstructed page counts.

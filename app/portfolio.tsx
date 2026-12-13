@@ -19,22 +19,30 @@ export function Portfolio({ lang }: { lang: Language }) {
     <Navigation lang={lang} labels={t.nav} navigation={t.navigation} language={t.language} home={t.home} contact={t.contact}/>
     <main id="content">
       <section id="pocetna" className="hero" data-section>
-        <Graph/>
         <div className="shell hero-layout">
           <div className="hero-copy">
-            <p className="role"><Image src="/meta.svg" alt="Meta" width={30} height={30} loading="eager"/>{t.role}</p>
-            <h1>David<br/>Kostadinović<span className="dot">.</span></h1>
+            <p className="role">
+              <Image src="/meta.svg" alt="Meta" width={36} height={36} loading="eager"/>
+              <span aria-hidden="true">×</span>
+              <Image src="/shopify.svg" alt="Shopify" width={28} height={30} loading="eager"/>
+              <span className="specialty">{t.role}</span>
+            </p>
+            <h1>
+              <span className="mask"><span>David</span></span>{' '}
+              <span className="mask"><span>Kostadinović<span className="dot">.</span></span></span>
+            </h1>
             <p className="intro">{t.intro}</p>
             <div className="actions">
               <a className="cta" href="#meta">{t.cta}<Icon name="downRight" size={19}/></a>
               <a className="try" href="#skaliranje"><Icon name="sliders" size={18}/>{t.try}</a>
             </div>
           </div>
-          <div className="hero-metric">
-            <p className="lead-value">{sr ? '55.000' : '55,000'}<span>+</span></p>
-            <p className="metric-caption">{t.lifetime[0]}<br/>{t.lifetime[1]}</p>
-          </div>
+          <a className="hero-metric" href="#meta" aria-label={t.metricLink}>
+            <p className="lead-value"><span className="lead-figure" suppressHydrationWarning>{sr ? '55.000' : '55,000'}</span><span className="plus">+</span></p>
+            <p className="metric-caption">{t.lifetime[0]}<br/>{t.lifetime[1]} <Icon name="downRight" size={17}/></p>
+          </a>
         </div>
+        <Graph lang={lang}/>
       </section>
       <section className="career shell" aria-label={t.career}>
         {t.stats.map(([value, label], i) => <div className="stat" key={label}>

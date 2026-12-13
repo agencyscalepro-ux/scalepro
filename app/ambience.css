@@ -1,0 +1,13 @@
+/* The underlying gradients also work without scripting and with reduced motion. */
+.proof-stage { background: linear-gradient(transparent, #1877f213 23%, #27b06212 76%, transparent) }
+#kontakt {
+  background: radial-gradient(ellipse 76% 90% at 8% 100%, #1877f21c, transparent),
+              radial-gradient(ellipse 65% 94% at 92% 100%, #4ade801a, transparent);
+}
+.ambience { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .ambience { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none }
+  .ambience > div { position: absolute; inset: 0; opacity: 0 }
+  .meta-light { background: radial-gradient(ellipse 75% 71% at 13% 54%, #1877f228, transparent) }
+  .shopify-light { background: radial-gradient(ellipse 75% 71% at 85% 57%, #4ade8024, transparent) }
+}

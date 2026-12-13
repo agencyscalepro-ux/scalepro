@@ -2,9 +2,11 @@
 .simulation { display: grid; grid-template-columns: .93fr 1.07fr; gap: 36px 7%; grid-template-areas: "title chart" "budget chart" "note note"; align-items: center }
 .sim-title { grid-area: title }
 .simulation > * { min-width: 0 }
-.goal-picker { display: inline-flex; align-items: stretch; margin-top: 24px; padding: 4px; border: 1px solid var(--line); border-radius: 40px; background: #14131f }
-.goal-picker button { padding: 10px clamp(12px,1.4vw,24px); font: 700 .85rem var(--body); color: #d2cfde; border-radius: 40px; min-height: 42px; transition: background .24s,color .24s }
-.goal-picker button[aria-pressed=true] { background: var(--lavender); color: #161123 }
+.goal-picker { display: inline-flex; align-items: stretch; margin-top: 24px; padding: 4px; border: 1px solid var(--line); border-radius: 40px; background: #0d1117 }
+.goal-picker button { padding: 10px clamp(12px,1.4vw,24px); font: 700 .85rem var(--body); color: #bdc6d1; border-radius: 40px; min-height: 42px; transition: background .24s,color .24s }
+.goal-picker button:hover { color: var(--paper); background: #ffffff08 }
+.goal-picker button[aria-pressed=true] { background: #c4e1ff; color: #0d2036 }
+.commerce .goal-picker button[aria-pressed=true] { background: #bef5d1; color: #0b2816 }
 .simulation.commerce { grid-template-areas: "title chart" "budget chart"; gap: 26px 6% }
 .commerce-fields { grid-area: budget; align-items: end }
 .commerce-fields > p { grid-column: 1/-1; color: var(--muted); font-size: .84rem }
@@ -14,14 +16,14 @@
 .amount span { color: var(--muted) }
 .amount:has([aria-invalid=true]) { border-color: #ffac95 }
 .estimate { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 23px; padding-block: 20px; border-top: 1px solid var(--line) }
-.estimate + .estimate { margin-top: 0; color: #bcf291 }
-.estimate:first-of-type { color: var(--lavender) }
+.estimate + .estimate { margin-top: 0; color: var(--gain) }
+.estimate:first-of-type { color: var(--accent) }
 .estimate h4 { margin: 0; grid-column: 1/-1; font-weight: 700; font-size: .9rem }
 .estimate p,#calculation-note { color: var(--muted); font-size: .82rem }
 .estimate div { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px }
 .estimate strong,.commerce-results .difference strong { display: block; font: 570 clamp(27px,2.65vw,46px)/1.14 var(--display); letter-spacing: -.03em; color: white; overflow-wrap: anywhere }
 .commerce-results .difference { gap: 12px }
-.commerce-results .difference strong { color: #bcf291; text-align: right }
+.commerce-results .difference strong { color: var(--gain); text-align: right }
 #calculation-note { margin-top: 18px; line-height: 1.62 }
 #calculation-note.warning { color: #ffc3a2 }
 .estimate strong,.commerce-results .difference strong,.scenarios strong { animation: reveal-estimate .23s var(--ease) }
@@ -34,34 +36,34 @@
 .budget-label strong { font: 550 clamp(30px,2.6vw,42px)/1 var(--display); letter-spacing: -.03em }
 .budget input {
   appearance: none; width: 100%; height: 48px; margin: 0; display: block; touch-action: pan-y;
-  background: linear-gradient(to right,var(--lavender) var(--progress),#37333f var(--progress)) left center / 100% 5px no-repeat;
+  background: linear-gradient(to right,var(--accent) var(--progress),#263342 var(--progress)) left center / 100% 5px no-repeat;
   cursor: grab;
 }
 .budget input:active { cursor: grabbing }
-.budget input::-webkit-slider-thumb { appearance: none; width: 23px; height: 23px; border: 5px solid #ae88ff; background: white; border-radius: 50%; box-shadow: 0 0 17px #9059ff9c }
-.budget input::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #ae88ff; background: white; border-radius: 50%; box-shadow: 0 0 17px #9059ff9c }
+.budget input::-webkit-slider-thumb { appearance: none; width: 23px; height: 23px; border: 5px solid #4299ff; background: white; border-radius: 50%; box-shadow: 0 0 14px #1877f24f }
+.budget input::-moz-range-thumb { width: 14px; height: 14px; border: 5px solid #4299ff; background: white; border-radius: 50%; box-shadow: 0 0 14px #1877f24f }
 .range-limits { margin-top: -6px; font-size: .82rem; color: var(--muted) }
 .budget .cta { margin-top: 32px }
 .budget .cta:hover svg { transform: translateX(3px) }
-.comparison { grid-area: chart; padding: clamp(22px,2.75vw,46px); background: radial-gradient(ellipse at 97% 55%,#29194670,transparent 80%),#0f0e18; border: 1px solid #d0c6ff30; border-radius: 24px; --other: #71daf5 }
+.comparison { grid-area: chart; padding: clamp(22px,2.75vw,46px); background: linear-gradient(130deg,#131b24,#0d1117 72%); border: 1px solid var(--line); border-radius: 24px; --gain: #65e793 }
 .comparison h3 { font: 650 1.07rem var(--body); letter-spacing: -.01em }
 .scenarios { display: flex; gap: 5%; margin-top: 22px }
-.scenarios > div { flex: 1; color: var(--lavender) }
-.scenarios > div + div,.curve-1 { color: var(--other) }
+.scenarios > div { flex: 1; color: var(--gain) }
+.scenarios > div + div,.curve-1 { color: #65afff }
 .scenarios p { font-weight: 600; font-size: clamp(.72rem,.97vw,1rem); justify-content: start; gap: 8px }
 .scenarios i,.curve i { background: currentColor; border-radius: 50%; width: 8px; height: 8px }
 .scenarios strong,.difference output { font: 550 clamp(36px,3.75vw,64px)/1 var(--display); letter-spacing: -.035em; color: white }
 .scenarios strong { display: block; margin-top: 8px }
-.curves { position: relative; height: clamp(150px,12.5vw,225px); margin: 10px 6px 16px 0; color: var(--lavender); background: linear-gradient(#c5b3ff14 1px,transparent 1px),linear-gradient(90deg,#c5b3ff14 1px,transparent 1px); background-size: 10% 25% }
+.curves { position: relative; height: clamp(150px,12.5vw,225px); margin: 10px 6px 16px 0; color: var(--gain); background: linear-gradient(#ccd8ea11 1px,transparent 1px),linear-gradient(90deg,#ccd8ea11 1px,transparent 1px); background-size: 10% 25% }
 .curve,.curves svg { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 0 100% }
 .curve i { position: absolute; right: 0; transform: translate(50%,-50%); width: 10px; height: 10px; box-shadow: 0 0 13px currentColor; border: 2px solid white }
 .difference { border-top: 1px solid var(--line); padding-top: 18px }
 .difference span { font-size: .94rem }
-.difference output { color: var(--lavender); font-size: clamp(30px,2.6vw,46px); transition: transform .24s var(--ease),text-shadow .24s }
-.budget:has(input:active,button:active) + .comparison output { transform: scale(1.1); text-shadow: 0 0 14px #bd90ff99 }
+.difference output { color: var(--gain); font-size: clamp(30px,2.6vw,46px); transition: transform .24s var(--ease),text-shadow .24s }
+.budget:has(input:active,button:active) + .comparison output { transform: scale(1.1); text-shadow: 0 0 14px #4ade8040 }
 .sim-note { grid-area: note; gap: 24px; border-top: 1px solid var(--line); padding-top: 24px }
-.sim-note p { max-width: 78ch; font-size: .86rem; color: var(--muted); line-height: 1.65 }
-.proof-link { gap: 11px; padding: 10px 0; font-weight: 700; font-size: .92rem; color: var(--lavender); white-space: nowrap }
+.sim-note p { max-width: 83ch; text-wrap: pretty; font-size: .86rem; color: var(--muted); line-height: 1.65 }
+.proof-link { gap: 11px; padding: 10px 0; font-weight: 700; font-size: .92rem; color: var(--accent); white-space: nowrap }
 .proof-link:hover { color: white }
 @media (min-width: 761px) and (max-width: 1040px) {
   .simulation { gap: 30px 4% }

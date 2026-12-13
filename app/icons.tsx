@@ -26,6 +26,6 @@ export function Monogram() {
   return <svg width="64" height="36" viewBox="0 0 64 36" fill="currentColor" aria-hidden="true">
     <path fillRule="evenodd" d="M2 3h13a15 15 0 1 1 0 30H2zm7 6v18h5.5a9 9 0 1 0 0-18z"/>
     <path d="M29 3h7v13L47 3h8.5L43 17l12.5 16H47l-8.5-11-2.5 3v8h-7z"/>
-    <circle cx="59.5" cy="29.5" r="3.7" fill="var(--lavender)"/>
+    <circle cx="59.5" cy="29.5" r="3.7" fill="var(--blue)"/>
   </svg>
 }

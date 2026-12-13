@@ -6,8 +6,7 @@ import { copy, type Language } from './copy'
 
 export function metadataFor(lang: Language): Metadata {
   const { title, description } = copy[lang]
-  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
-  const base = process.env.NEXT_PUBLIC_SITE_URL || (host ? 'https://' + host : 'http://localhost:3000')
+  const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.scaleyourshit.online'
   const path = lang === 'sr' ? '/' : '/en'
   return {
     metadataBase: new URL(base),
@@ -15,7 +14,7 @@ export function metadataFor(lang: Language): Metadata {
     alternates: { canonical: path, languages: { 'sr-Latn': '/', en: '/en', 'x-default': '/' } },
     openGraph: {
       type: 'website', title, description, url: path, locale: lang === 'sr' ? 'sr_RS' : 'en_GB',
-      images: [{ url: '/opengraph-image.jpg', alt: 'David Kostadinović · Facebook Ads' }],
+      images: [{ url: '/portfolio-' + lang + '.jpg', width: 1200, height: 630, alt: title }],
     },
     icons: { icon: '/icon.svg' },
   }

@@ -1,15 +1,6 @@
-.proof { --accent: #8abaff }
-.shopify { --accent: #b8ef83 }
-.proof-stage { position: relative; isolation: isolate; background: linear-gradient(var(--bg),#0e192b 30%,#102017 70%,var(--bg)) }
-@media (prefers-reduced-motion: no-preference) {
-  .proof-stage[style] { background: none }
-  .proof-stage[style]::before,.proof-stage[style]::after {
-    content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-    mask-image: linear-gradient(transparent,#000 13%,#000 87%,transparent);
-  }
-  .proof-stage::before { background: radial-gradient(ellipse at 80% 40%,#122544,#0a0d15 70%) }
-  .proof-stage::after { background: radial-gradient(ellipse at 68% 65%,#16341f,#090f0e 70%); opacity: var(--blend,0) }
-}
+.proof { --accent: #68b1ff }
+.proof.shopify { --accent: #71e698 }
+.meta .kicker img { filter: brightness(0) saturate(100%) invert(58%) sepia(90%) saturate(2106%) hue-rotate(187deg) brightness(100%) contrast(101%) }
 .feature { display: grid; grid-template-columns: 43% minmax(0,1fr); gap: 7%; align-items: center }
 .section-desc,.feature-detail { font-size: clamp(.94rem,1.13vw,1.2rem); color: var(--muted); line-height: 1.6 }
 .section-desc { max-width: 44ch; margin-top: 21px }
@@ -18,8 +9,8 @@
 .shopify .feature-value { font-size: min(4.9vw,79px) }
 .feature-detail strong { color: var(--paper); font-weight: 650 }
 .stage { position: relative; display: grid; place-items: center; min-width: 0 }
-.stage:before { content: ''; position: absolute; inset: -11% -9%; pointer-events: none; background-image: linear-gradient(#c2dcff18 1px,transparent 1px),linear-gradient(90deg,#c2dcff18 1px,transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse,black 50%,transparent 74%) }
-.report-preview { display: block; position: relative; border-radius: 12px; background: white; box-shadow: 0 0 0 9px #e1eaff12, 0 0 0 10px #e3f1ff21, 0 14px 64px #0006; width: 96%; transition: transform .3s var(--ease); cursor: zoom-in }
+.stage:before { content: ''; position: absolute; inset: -11% -9%; pointer-events: none; background-image: linear-gradient(color-mix(in srgb,var(--accent) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 10%,transparent) 1px,transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse,black 50%,transparent 74%) }
+.report-preview { display: block; position: relative; border-radius: 12px; background: white; box-shadow: 0 0 0 8px #e1eaff0e, 0 0 0 9px #e3f1ff1e, 0 14px 64px #0006; width: 96%; transition: transform .3s var(--ease); cursor: zoom-in }
 .report-preview > img { width: 100%; height: auto; border-radius: inherit }
 .report-preview:hover { transform: translateY(-4px) }
 .expand { display: grid; place-items: center; position: absolute; right: -13px; bottom: -13px; background: var(--accent); color: #06070e; border-radius: 50%; width: 44px; height: 44px; box-shadow: 0 3px 14px #0004 }
@@ -39,7 +30,7 @@
 .shopify .report-preview { width: min(86%,435px,33vw) }
 .shopify .stage { min-height: 342px }
 .print { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; animation: print-sale 2.95s both }
-.print:before { content: ''; position: absolute; width: min(100%,350px); height: 4px; top: calc(50% - 150px); background: var(--accent); box-shadow: 0 0 18px #a8ff46; animation: scan .86s var(--ease) both }
+.print:before { content: ''; position: absolute; width: min(100%,350px); height: 4px; top: calc(50% - 150px); background: var(--accent); box-shadow: 0 0 18px #4ade8099; animation: scan .86s var(--ease) both }
 [data-playing=true] .report-preview { animation: uncover 2.95s var(--ease) both }
 .printer { width: min(94%,314px); overflow: hidden }
 .receipt {
@@ -62,16 +53,16 @@ body:has(dialog[open]) { overflow: hidden }
 .lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 18px; border: 0; background: transparent; color: var(--paper) }
 .lightbox[open] { display: grid; place-items: center }
 .lightbox::backdrop { background: #07090fe6; backdrop-filter: blur(6px) }
-.lightbox-panel { width: fit-content; max-width: min(1280px,100%); background: #171a22; border: 1px solid var(--line); border-radius: 8px; padding: 12px }
+.lightbox-panel { width: fit-content; max-width: min(1280px,100%); background: #0d1117; border: 1px solid var(--line); border-radius: 8px; padding: 12px }
 .lightbox-panel > img { display: block; width: auto; height: auto; max-width: 100%; max-height: 71svh; margin: auto; object-fit: contain }
 .lightbox-bar,.lightbox-foot { justify-content: space-between; gap: 12px; font-size: .86rem }
 .lightbox-bar { padding: 0 2px 10px }
-.lightbox-foot { padding: 12px 2px 0; color: #d0cdd8; font-size: .78rem }
+.lightbox-foot { padding: 12px 2px 0; color: #d0d7df; font-size: .78rem }
 .lightbox-bar button { border: 1px solid var(--line); border-radius: 4px; background: none; padding: 7px 10px }
-.lightbox-foot a { color: var(--lavender); white-space: nowrap }
+.lightbox-foot a { color: var(--accent); white-space: nowrap }
 .lightbox-bar,.lightbox-foot,.lightbox-bar button,.lightbox-foot a { display: flex; align-items: center; gap: 9px }
 .lightbox-foot a,.lightbox-bar button { min-height: 44px; flex-shrink: 0 }
-.lightbox-panel { background: #11101b; animation: enlarge .27s var(--ease) }
+.lightbox-panel { animation: enlarge .27s var(--ease) }
 @keyframes enlarge { from { opacity: .2; transform: scale(.95) } }
 @media (min-width: 761px) and (max-width: 930px) {
   .feature { grid-template-columns: 46% 48%; gap: 6% }

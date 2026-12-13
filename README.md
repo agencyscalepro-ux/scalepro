@@ -11,14 +11,16 @@ npm ci
 npm run dev
 ```
 
-Za produkcijsku proveru pokreni `npm run build`, pa `npm start`. Na Vercelu izaberi Next.js i koren projekta `.`. Za sopstveni domen postavi `NEXT_PUBLIC_SITE_URL` na kanonski HTTPS URL. Na Vercelu se podrazumevano koristi produkcijski domen projekta.
+Za produkcijsku proveru pokreni `npm run build`, pa `npm start`. Na Vercelu izaberi Next.js i koren projekta `.`. Za sopstveni domen postavi `NEXT_PUBLIC_SITE_URL` na kanonski HTTPS URL. Podrazumevani kanonski domen je `https://www.scaleyourshit.online`.
 
 ## Podaci i scene
 
 - `app/copy.ts` sadrži tekst i karijerne metrike na oba jezika. Rute imaju zasebne korenske layoute zbog jezika dokumenta i lokalizovanih metapodataka.
 - `app/results.ts` povezuje metrike sa originalima u `public/results/`. Uvod, simulator i izveštaji dele podatke o kampanji (`campaign`) i danu prodaje (`daily`). Prodaja u Shopifyju obuhvata sve kanale.
 - `app/intro.tsx` prikazuje uvod jednom po sesiji taba. Direktan link do sekcije i uključena opcija smanjenog kretanja vode odmah do sadržaja. Bez skripti, stilovi ostavljaju sadržaj vidljiv, a izveštaje otvaraju obični linkovi.
-- `app/ridge.ts` prati svetlu liniju na `public/wave.webp`. Ista putanja nosi impuls u `app/graph.tsx` i prelazi u dve krive u `app/simulator.tsx`.
+- `app/series.ts` sadrži ilustrativne parove prihoda i potrošnje u evrima. Ista interpolacija određuje SVG putanju i vrednosti za izabranu tačku. ROAS se računa iz prikazanih iznosa. Grafikonom se upravlja mišem, dodirom ili strelicama, a Escape zatvara prikaz vrednosti.
+- `app/notice-clock.ts` pokreće impuls na odgovarajućoj krivoj za vidljiv grafikon. Redovne i probne notifikacije dele isti tajmer i audio sistem. Ne upisuju podatke u grafikon, kalkulatore ili izveštaje.
+- [Prikazi početne sekcije na desktopu i telefonu](docs/hero/) pokrivaju oba jezika i četiri veličine mobilnog ekrana.
 - Simulator računa u centima. Drugi CPL dobija se uvećanjem prvog za 30% i zaokruživanjem na cent. Svaku procenu zaokružujem na ceo lead, pa prikazujem razliku između prikazanih procena. Kada dupliranje prelazi 10.000 €, dugme vraća početnih 2.500 €.
 - Režim E-commerce u `app/commerce.tsx` procenjuje CPA i ROAS iz troškova po porudžbini. Probne notifikacije imaju odvojene nasumične iznose.
 - Repriza i probne porudžbine koriste `public/shopify-cha-ching.mp3`. Prvi klik na Cha-Ching! ili test porudžbine ili upita omogućava zvuk za sesiju kada browser to dozvoli.
