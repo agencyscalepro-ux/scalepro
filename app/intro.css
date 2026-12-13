@@ -1,51 +1,132 @@
 .intro-scene { display: none }
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-intro] .intro-scene {
-    display: flex; position: fixed; inset: 0; z-index: 30; overflow: hidden;
-    animation: leave 3.15s step-end both;
+  [data-intro] .intro-scene,[data-reveal=crossfade] .intro-scene {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 30;
+    overflow: hidden; background: var(--bg);
+    --leave: 2.36s;
+    animation: intro-exit .22s ease-out calc(var(--leave) + .2s) forwards;
   }
-  .intro-scene::before,.intro-scene::after {
-    content: ''; position: absolute; left: 0; right: 0; height: 2px; top: calc(50% + clamp(27px,3vw,56px)); z-index: 1;
-    background: linear-gradient(90deg,transparent 10%,#4299ff 42%,white 50%,#4ade80 58%,transparent 90%);
-    filter: drop-shadow(0 0 6px #b9deff77); animation: meet .39s ease-in-out 2.49s both;
+  /* Clear the lettering before the chart dissolves into the page. */
+  .intro-bar,.intro-stat { animation: intro-lift .2s ease-in var(--leave) forwards }
+  [data-reveal=crossfade] .intro-scene { pointer-events: none }
+  [data-reveal=crossfade] .intro-bar { visibility: hidden }
+  .intro-bar {
+    position: absolute; inset: env(safe-area-inset-top,0px) 0 auto; z-index: 1;
+    display: flex; align-items: center; justify-content: space-between;
+    height: var(--header); border-bottom: 1px solid var(--line);
   }
-  .intro-scene::after { animation-direction: reverse; animation-delay: 2.51s }
+  .intro-bar > span { font: 620 clamp(16px,1.55vw,27px)/1 var(--display); letter-spacing: -.035em }
+  .intro-bar > span span { color: var(--blue) }
   #skip-intro {
-    position: absolute; z-index: 2; right: 5%; top: 4%; display: flex; align-items: center;
-    min-height: 44px; gap: 10px; font-size: .86rem; font-weight: 700; padding: 0 16px;
-    background: #080a0f66; animation: dismiss-skip .14s ease 2.72s both; color: white; border: 1px solid #ffffff47; border-radius: 99px;
+    display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 10px;
+    padding: 0 18px; border: 1px solid #dae6f747; border-radius: 99px;
+    color: var(--paper); font-size: .86rem; font-weight: 650;
+    transition: background .2s, border-color .2s;
   }
-  #skip-intro:hover { background: #ffffff12; border-color: #fff9 }
-  .counter {
-    flex: 1; display: flex; will-change: transform; flex-direction: column; align-items: center; justify-content: center;
-    font-size: clamp(12px,1.25vw,24px); color: #fff;
-    background: radial-gradient(ellipse at 100% 48%,#13427e,#0b2344 55%,var(--bg));
-    animation: split .39s cubic-bezier(.68,0,.18,1) 2.71s both;
+  #skip-intro:hover { background: #4299ff12; border-color: var(--accent) }
+  .intro-stage {
+    position: relative; width: 100%; height: min(100%,80vw);
+    background:
+      radial-gradient(ellipse 44% 60% at 18% 70%,#1877f221,transparent),
+      radial-gradient(ellipse 40% 54% at 77% 48%,#29d36c1a,transparent);
   }
-  .shop-counter { background: radial-gradient(ellipse at 0 48%,#145336,#0a3126 55%,var(--bg)); --direction: 1 }
-  .meta-counter > div { color: #a9d5ff }
-  .shop-counter > div { color: #b8f3bd }
-  .counter > div { display: flex; align-items: center; gap: .6em; font-weight: 700 }
-  .shop-counter img { filter: brightness(0) invert(1) }
-  .counter strong { font: 580 min(6vw,115px)/1.12 var(--display); letter-spacing: -.045em; margin: .17em 0 .64em; display: flex; white-space: pre }
-  .counter p { font-weight: 750 }
-  .counter > span { color: #d0dce6; font-size: .86em; text-align: center; padding: 4px 12px }
-  .reel { overflow: hidden; height: 1.12em; width: .62em; text-align: center; letter-spacing: 0 }
-  .reel > span { display: block; will-change: transform; animation: roll .49s cubic-bezier(.16,.54,.23,1) both }
-  .shop-counter .reel > span { animation-duration: .55s; animation-timing-function: cubic-bezier(.56,.02,.22,1) }
+  .intro-stage::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(#90bdde10 1px,transparent 1px),linear-gradient(90deg,#90bdde10 1px,transparent 1px);
+    background-size: clamp(48px,5.4vw,96px) clamp(48px,5vw,88px);
+    mask-image: radial-gradient(ellipse 66% 46% at 50% 54%,black 22%,transparent);
+  }
+
+  /* Reveal a stationary curve by moving the crop and its contents in opposite directions. */
+  .intro-sweep {
+    position: absolute; inset: 0; overflow: hidden;
+    mask-image: linear-gradient(black 55%,transparent 94%),linear-gradient(to left,transparent,#000 5%);
+    mask-composite: intersect;
+    animation: intro-trace .76s linear backwards;
+  }
+  .intro-sweep svg { width: 100%; height: 100%; --offset: 100%; animation: intro-trace .76s linear backwards }
+  .intro-leads { left: 18%; top: 72%; --tone: var(--blue); --arrival: .14s }
+  .intro-roas { left: 46%; top: 60%; --tone: #5be2dc; --arrival: .35s }
+  .intro-revenue { left: 77%; top: 48%; --tone: var(--green); --arrival: .58s }
+  .intro-stat {
+    position: absolute; width: 0; height: 0; white-space: nowrap;
+    font-size: min(5.7vw, 10vh, 124px);
+  }
+  .intro-stat::before {
+    content: ''; position: absolute; width: 1px; top: -.45em; height: 24vh;
+    background: repeating-linear-gradient(var(--tone) 0 3px,transparent 3px 8px);
+    mask-image: linear-gradient(transparent,black .4em,transparent); opacity: .52;
+    animation: intro-in .45s ease var(--arrival) backwards;
+  }
+  .intro-stat::after {
+    content: ''; position: absolute; box-sizing: border-box; width: 10px; height: 10px; left: -5px; top: -5px;
+    background: white; border-radius: 50%; color: var(--tone); border: 2px solid;
+    box-shadow: 0 0 0 7px color-mix(in srgb,currentColor 18%,transparent),0 0 20px 2px currentColor;
+    animation: intro-ping .5s var(--ease) var(--arrival) backwards;
+  }
+  .intro-stat > div { position: absolute; bottom: .46em; transform: translateX(-50%); text-align: center }
+  .intro-stat p {
+    display: flex; align-items: center; justify-content: center; gap: .62em; margin-bottom: .65em;
+    color: #d7dfe9; font-size: clamp(13px,1.24vw,23px); font-weight: 610; letter-spacing: -.01em;
+    animation: intro-in .32s ease calc(var(--arrival) - .14s) backwards;
+  }
+  .intro-stat p img,.intro-stat p svg { color: var(--tone); height: 1.52em; width: auto }
+  .intro-leads p img { height: 1.85em; filter: brightness(0) saturate(100%) invert(47%) sepia(100%) saturate(2975%) hue-rotate(194deg) brightness(102%) }
+  .intro-stat strong {
+    display: block; overflow: clip; padding: .05em; margin: -.05em;
+    font: 550 1em/1.1 var(--display); letter-spacing: -.045em;
+  }
+  .intro-stat strong span {
+    display: block; animation: intro-rise .39s var(--ease) calc(var(--arrival) - .14s) backwards;
+  }
+  .intro-stat em { color: var(--tone); font-size: .83em; font-style: normal; font-weight: 460; margin-left: .06em }
+  .intro-stat small { font-size: .72em; font-weight: 480 }
+  .intro-stat small:first-child { margin-right: .08em }
 }
-@media (max-width: 760px) {
-  .counter > div { flex-direction: column }
-  .counter strong { font-size: 6.6vw; margin: .55em 0 2.5em }
-  .counter > span { max-width: 21ch; min-height: 5.6em }
-  .counter img { height: 29px; width: 30px }
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .intro-bar > span { font-size: clamp(14px,4.4vw,21px) }
+  #skip-intro { padding-inline: 12px; gap: 5px; font-size: clamp(11px,3vw,14px) }
+  .intro-stage {
+    height: min(68svh, 168vw); width: min(84%,530px); margin-top: var(--header);
+    display: grid; grid-template-rows: repeat(3,1fr); background: none;
+  }
+  .intro-stage::before {
+    inset: -25% -80%;
+    background:
+      radial-gradient(ellipse 40% 43% at 32% 23%,#1877f231,transparent),
+      radial-gradient(ellipse 43% 43% at 32% 76%,#29d36c26,transparent),
+      linear-gradient(#90bdde0e 1px,transparent 1px),linear-gradient(90deg,#90bdde0e 1px,transparent 1px);
+    background-size: auto,auto,50px 50px,50px 50px;
+  }
+  .intro-sweep {
+    inset: 0 auto 0 0; width: 2px; transform-origin: top; mask-image: none;
+    background: linear-gradient(transparent,var(--blue) 16.67%,#5be2dc 50%,var(--green) 83.33%,transparent);
+    animation: intro-rail .7s linear backwards;
+  }
+  .intro-sweep svg,.intro-stat::before { display: none }
+  .intro-stat {
+    position: relative; left: 0; top: 0; width: 100%; height: auto; display: flex; align-items: center;
+    font-size: min(13.1vw,9.6svh,80px);
+  }
+  .intro-stat::after { left: -4px; top: calc(50% - 5px) }
+  .intro-stat > div { position: static; transform: none; margin-left: 7%; text-align: left }
+  .intro-stat p { justify-content: flex-start; margin-bottom: .55em; font-size: clamp(13px,3.7vw,19px) }
 }
-@keyframes dismiss-skip { to { opacity: 0; visibility: hidden } }
-@keyframes leave { to { visibility: hidden } }
-@keyframes split { to { transform: translateX(calc(101% * var(--direction,-1))) } }
-@keyframes roll { from { transform: none } to { transform: translateY(calc(-100% + 1.12em)) } }
-@keyframes meet {
-  from { transform: translate(-81%,-8px) rotate(1deg); opacity: 0 }
-  48%,62% { opacity: 1; transform: none }
-  to { transform: translate(81%,8px) rotate(1deg); opacity: 0 }
+@media (orientation: landscape) and (max-height: 510px) {
+  .intro-bar { height: 52px }
+  #skip-intro { font-size: .74rem; min-height: 38px }
+  .intro-stat { font-size: min(5.6vw,9vh) }
+  .intro-stat p { font-size: min(2.2vw,3.5vh); margin-bottom: .35em }
 }
+@keyframes intro-trace { from { transform: translateX(var(--offset,-100%)) } }
+@keyframes intro-rail { from { transform: scaleY(0) } }
+@keyframes intro-in { from { opacity: 0 } }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(110%) } }
+@keyframes intro-ping {
+  0% { transform: scale(.3); opacity: 0 }
+  40% { transform: scale(1.55); opacity: 1 }
+  100% { transform: scale(1) }
+}
+@keyframes intro-lift { to { transform: translateY(-12px); opacity: 0 } }
+@keyframes intro-exit { to { opacity: 0; visibility: hidden } }

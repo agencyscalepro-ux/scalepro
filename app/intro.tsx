@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { campaign, daily } from './results'
 import { copy, type Language } from './copy'
 import { Icon } from './icons'
 
@@ -12,17 +11,22 @@ const firstVisit = `(function () {
     var reduce = matchMedia('(prefers-reduced-motion: reduce)');
     if (location.hash || reduce.matches) return;
     var skip = document.getElementById('skip-intro');
-    var scene = skip.parentElement;
-    function onEnd(event) {
-      if (event.animationName === 'leave') finish();
+    var scene = skip.closest('.intro-scene');
+    function onExit(event) {
+      if (event.target === scene && event.animationName === 'intro-exit') finish(event);
+    }
+    function escape(event) {
+      if (event.key === 'Escape') finish();
     }
     function finish(event) {
       root.removeAttribute('data-intro');
-      scene.removeEventListener('animationend', onEnd);
+      scene.removeEventListener('animationstart', onExit);
       clearTimeout(fallback);
       skip.removeEventListener('click', finish);
       removeEventListener('pagehide', finish);
       document.removeEventListener('focusin', focus);
+      document.removeEventListener('keydown', escape);
+      removeEventListener('scroll', finish);
       reduce.removeEventListener('change', finish);
       if (reduce.matches || document.hidden || (event && event.type === 'pagehide')) return;
       // Keep the server-rendered number in flow for stable width and screen readers.
@@ -30,7 +34,8 @@ const firstVisit = `(function () {
       var figure = document.querySelector('.lead-figure');
       if (!figure) return;
       var start = performance.now();
-      root.setAttribute('data-reveal', '');
+      // Start revealing the name as the chart fades. Manual skips cut directly to the page.
+      root.setAttribute('data-reveal', event && event.animationName === 'intro-exit' ? 'crossfade' : '');
       function count(now) {
         var t = Math.max(0, Math.min(1, (now - start - 250) / 950));
         if (t >= 1 || reduce.matches || document.hidden || scrollY > innerHeight) {
@@ -49,45 +54,70 @@ const firstVisit = `(function () {
       if (!scene.contains(event.target)) finish();
     }
     document.addEventListener('focusin', focus);
+    document.addEventListener('keydown', escape);
+    addEventListener('scroll', finish, { passive: true });
     reduce.addEventListener('change', finish);
     skip.addEventListener('click', finish);
     addEventListener('pagehide', finish);
-    scene.addEventListener('animationend', onEnd);
-    var fallback = setTimeout(finish, 3550);
+    scene.addEventListener('animationstart', onExit);
+    var fallback = setTimeout(finish, 3100);
     root.setAttribute('data-intro','');
   } catch {}
 })();`
 
-function Counter({ value }: { value: string }) {
-  return <strong aria-hidden="true">{[...value].map((ch, i) =>
-    /[0-9]/.test(ch) ? <span className="reel" key={i}>
-      <span style={{ animationDelay: (i % 4) * 22 + 'ms' }}>
-        {Array.from({ length: 11 + Number(ch) }, (_, n) => n % 10).join('\n')}
-      </span>
-    </span> : ch
-  )}</strong>
+// Decorative path. Each stop lines up with a metric in the desktop composition.
+const curve = 'M0 82 C75 81 107 72 180 72 S259 75 310 69 S398 60 460 60 S537 65 592 58 S694 48 770 48 S881 51 928 46 S972 40 1000 36'
+
+function GrowthLine() {
+  return <div className="intro-sweep" aria-hidden="true">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="intro-line">
+          <stop stopColor="#4299ff" stopOpacity="0"/>
+          <stop offset=".18" stopColor="#4299ff"/>
+          <stop offset=".46" stopColor="#5be2dc"/>
+          <stop offset=".77" stopColor="#4ade80"/>
+          <stop offset="1" stopColor="#4ade80" stopOpacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d={curve + ' V100 H0Z'} fill="url(#intro-line)" opacity=".13"/>
+      <path d={curve} stroke="url(#intro-line)" vectorEffect="non-scaling-stroke" strokeWidth="2"/>
+    </svg>
+  </div>
 }
 
 export function Intro({ lang }: { lang: Language }) {
   const sr = lang === 'sr'
+  const t = copy[lang]
   const locale = sr ? 'sr-Latn-RS' : 'en-GB'
-  const date = new Date(daily.start).toLocaleDateString(locale, {
-    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-  })
+  const leads = (55000).toLocaleString(locale)
+  const roas = (6.5).toLocaleString(locale)
   return <>
     <div className="intro-scene">
-      <button type="button" id="skip-intro">{copy[lang].skipIntro}<Icon name="double" size={15}/></button>
-      <div className="counter meta-counter" aria-hidden="true">
-        <div><Image src="/meta.svg" width={39} height={39} alt="" loading="eager"/> {sr ? 'Trošak Meta oglasa' : 'Meta ad spend'}</div>
-        <Counter value={campaign.spend.toLocaleString(locale, { style: 'currency', currency: 'EUR' })}/>
-        <p>Meta Ads Manager</p>
-        <span>{sr ? 'Kampanja sa ' + campaign.leads.toLocaleString(locale) + ' leadova' : campaign.leads.toLocaleString(locale) + '-lead campaign'}</span>
+      <div className="intro-bar shell">
+        <span>David Kostadinović<span>.</span></span>
+        <button type="button" id="skip-intro">{t.skipIntro}<Icon name="double" size={15}/></button>
       </div>
-      <div className="counter shop-counter" aria-hidden="true">
-        <div><Image src="/shopify.svg" width={32} height={39} alt="" loading="eager"/> {sr ? 'Prodaja na Shopifyju' : 'Shopify sales'}</div>
-        <Counter value={sr ? daily.sales.toLocaleString(locale) + ' RSD' : 'RSD ' + daily.sales.toLocaleString(locale)}/>
-        <p>Shopify Analytics</p>
-        <span>{sr ? 'Dnevna prodaja · ' : 'Daily sales · '}{date}</span>
+      <div className="intro-stage" role="group" aria-label={t.career}>
+        <GrowthLine/>
+        <div className="intro-stat intro-leads">
+          <div>
+            <p><Image src="/meta.svg" alt="" width={32} height={32} loading="eager"/>{sr ? 'Leadovi sa Facebooka' : 'Facebook leads'}</p>
+            <strong><span>{leads}<em>+</em></span></strong>
+          </div>
+        </div>
+        <div className="intro-stat intro-roas">
+          <div>
+            <p><Icon name="trend" size={28}/>{sr ? 'Prosečan ROAS' : 'Average ROAS'}</p>
+            <strong><span>{roas}<em>×</em></span></strong>
+          </div>
+        </div>
+        <div className="intro-stat intro-revenue">
+          <div>
+            <p><Image src="/shopify.svg" alt="" width={26} height={26} loading="eager"/>{sr ? 'Prihod za e-commerce' : 'E-commerce revenue'}</p>
+            <strong><span>{!sr && <small>€</small>}{t.stats[1][0]}<em>+</em>{sr && <small> €</small>}</span></strong>
+          </div>
+        </div>
       </div>
     </div>
     <script dangerouslySetInnerHTML={{ __html: firstVisit }}/>
