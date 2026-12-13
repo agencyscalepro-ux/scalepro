@@ -92,7 +92,8 @@
 }
 .spend-label:before { background: var(--blue); box-shadow: 0 0 9px #4299ff5e }
 .readout span:before { width: 7px; height: 7px }
-@media (min-width: 761px) and (max-width: 1120px) {
+/* Keep the readout below both actions until the plot has room for the full card. */
+@media (min-width: 761px) and (max-width: 1360px) {
   .readout,.readout[data-side=left] { bottom: -5px; padding: 7px 12px; width: 222px; font-size: .75rem }
 }
 @media (max-width: 760px) {
